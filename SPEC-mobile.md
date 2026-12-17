@@ -35,7 +35,7 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 
 ## Beranda ringkas jadi versi utama (17 Des 2026)
 
-- `index.html` sekarang = versi ringkas. Versi sebelumnya disimpan di `index-lama.html` (cadangan). `index-ringkas.html` hanya redirect ke `index.html`.
+- `index.html` sekarang = versi ringkas. Versi sebelumnya disimpan di `index-lama.html` (cadangan), tampil di menu pratinjau sebagai "Beranda (opsi 2)". `index-ringkas.html` hanya redirect ke `index.html`.
 - Dipangkas dari Beranda: section Live score, iklan kedua dst (sisa 1 slot), baris info host di kartu (sisa nama host), blok Siaran ulang dan highlight (diganti satu tautan ke halaman Siaran), kotak ajakan favorit jadi satu baris, Liga populer jadi baris pil, Host jadi kartu ringkas satu baris.
 - Tinggi halaman terukur: HP 4203 ke 3143 px (sekitar -25%).
 - Untuk dev: Live score dan Siaran ulang tetap ada di halaman masing-masing (Jadwal, Siaran). Keputusan menghapus Live score dari Beranda menunggu konfirmasi Alfred/AM.
@@ -44,6 +44,6 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 ## Banner Beranda khusus HP (17 Des 2026)
 
 - Di HP (maks 720px), pemutar hero diganti banner geser (2 banner default NOBAR ID: 17 cabang olahraga dan Kumpulkan coin), titik penunjuk, geser otomatis tiap 5 detik. Antrean "Sedang tayang sekarang" tetap tampil di bawahnya.
-- Di desktop tidak berubah (pemutar hero tetap).
+- Di desktop tidak berubah (pemutar hero tetap). Banner yang sama (dan sejajar margin konten) juga dipasang di Beranda (opsi 2).
 - Tujuan tautan banner adalah asumsi prototipe: banner 1 ke live.html, banner 2 ke toko-koin.html. Perlu dikonfirmasi.
 - File: bagian `.bnm` di index.html, assets/m.css, assets/m.js.
