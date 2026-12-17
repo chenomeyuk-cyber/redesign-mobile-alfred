@@ -1,3 +1,5 @@
+/* Banner Beranda: hanya HP (di desktop tetap pemutar hero) */
+.bnm{display:none}
 /* Redesign khusus mobile: lapisan di atas ui.css dan pages.css, aktif di layar HP (maks 720px). */
 @media (max-width:720px){
   :root{--hdr:54px}
@@ -12,6 +14,16 @@
   .hdr{position:sticky;top:0;z-index:60}
   .icon-btn{width:38px;height:38px;border-radius:12px}
   .me{width:38px;height:38px}
+  /* banner menggantikan pemutar hero; antrean "Sedang tayang sekarang" tetap tampil */
+  .bnm{display:block;position:relative;margin:0 calc(var(--gut)*-1) 4px}
+  .bnm-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bnm-t::-webkit-scrollbar{display:none}
+  .bnm-t a{flex:0 0 100%;scroll-snap-align:center;display:block}
+  .bnm-t img{display:block;width:100%;height:auto;aspect-ratio:1572/716;object-fit:cover}
+  .bnm-d{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+  .bnm-d i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .25s,background .25s}
+  .bnm-d i.on{width:18px;background:#fff}
+  .hero-main{display:none}
   /* hero: pemutar penuh selebar layar */
   .hero{padding-top:0}
   .hero-main .player{margin:0 calc(var(--gut)*-1);border-radius:0;aspect-ratio:16/10}

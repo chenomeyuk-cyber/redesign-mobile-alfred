@@ -40,3 +40,10 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Tinggi halaman terukur: HP 4203 ke 3143 px (sekitar -25%).
 - Untuk dev: Live score dan Siaran ulang tetap ada di halaman masing-masing (Jadwal, Siaran). Keputusan menghapus Live score dari Beranda menunggu konfirmasi Alfred/AM.
 - Implementasi prototipe: `assets/ringkas.css` dan `assets/ringkas.js` merapikan DOM saat dimuat; dev tidak perlu meniru caranya, cukup hasil akhirnya.
+
+## Banner Beranda khusus HP (17 Des 2026)
+
+- Di HP (maks 720px), pemutar hero diganti banner geser (2 banner default NOBAR ID: 17 cabang olahraga dan Kumpulkan coin), titik penunjuk, geser otomatis tiap 5 detik. Antrean "Sedang tayang sekarang" tetap tampil di bawahnya.
+- Di desktop tidak berubah (pemutar hero tetap).
+- Tujuan tautan banner adalah asumsi prototipe: banner 1 ke live.html, banner 2 ke toko-koin.html. Perlu dikonfirmasi.
+- File: bagian `.bnm` di index.html, assets/m.css, assets/m.js.

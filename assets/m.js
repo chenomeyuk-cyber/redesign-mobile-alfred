@@ -36,3 +36,18 @@
   /* section yang ditambah belakangan (Atur Beranda, tab) */
   new MutationObserver(function () { clearTimeout(window._mq2); window._mq2 = setTimeout(all, 200); }).observe(document.body, { childList: true, subtree: true });
 })();
+
+/* Banner Beranda (HP): titik penunjuk dan geser otomatis tiap 5 detik */
+(function () {
+  var t = document.getElementById('bnm-t'), d = document.getElementById('bnm-d');
+  if (!t || !d) return;
+  var dots = d.children, n = t.children.length, timer, hold = false;
+  function idx() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function mark() { var i = idx(); for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : ''; }
+  t.addEventListener('scroll', function () { clearTimeout(t._m); t._m = setTimeout(mark, 60); }, { passive: true });
+  function go() { if (hold || t.clientWidth === 0) return; t.scrollTo({ left: ((idx() + 1) % n) * t.clientWidth, behavior: 'smooth' }); }
+  function start() { clearInterval(timer); timer = setInterval(go, 5000); }
+  ['touchstart', 'pointerdown'].forEach(function (e) { t.addEventListener(e, function () { hold = true; }, { passive: true }); });
+  ['touchend', 'pointerup', 'pointercancel'].forEach(function (e) { t.addEventListener(e, function () { hold = false; start(); }, { passive: true }); });
+  start();
+})();
