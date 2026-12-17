@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Pengaturan (prototipe)</title>
+<meta name="description" content="Pengaturan akun NOBARID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Semua isi form = CONTOH; belum ada penyimpanan sungguhan. Teks kebijakan/syarat menyusul. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg">
+  <div class="sgrid">
+    <nav class="snav" role="tablist" aria-label="Pengaturan" aria-orientation="vertical"><button type="button" role="tab" aria-selected="true" aria-controls="s-profil" data-k="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0"/></svg><span>Informasi profil</span></button><button type="button" role="tab" aria-selected="false" aria-controls="s-pref" data-k="pref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Preferensi (tema, bahasa, notifikasi)</span></button><button type="button" role="tab" aria-selected="false" aria-controls="s-privasi" data-k="privasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><span>Privasi dan keamanan</span></button><button type="button" role="tab" aria-selected="false" aria-controls="s-cache" data-k="cache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Hapus cache</span></button><button type="button" role="tab" aria-selected="false" aria-controls="s-masukan" data-k="masukan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><span>Masukan dan bantuan</span></button><hr><button type="button" role="tab" aria-selected="false" aria-controls="s-kebijakan" data-k="kebijakan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>Kebijakan privasi</span></button><button type="button" role="tab" aria-selected="false" aria-controls="s-syarat" data-k="syarat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>Syarat dan ketentuan</span></button></nav>
+    <div>
+      <section class="spn" id="s-profil" role="tabpanel"><h2>Informasi profil</h2>
+        <div class="pfh"><div class="pfc"></div>
+          <div class="pfm"><div class="bigav">AL</div>
+            <div class="pfn"><b id="pn">Alfred</b><span>@alfred &middot; Member sejak Nov 2026</span></div>
+            <div class="pfa"><button class="btn btn-ghost" type="button" id="pf">Ganti foto</button><button class="btn btn-ghost" type="button" data-t="Contoh: hapus foto belum aktif">Hapus</button></div></div>
+          <small class="hint pfi">PNG, JPG, atau WEBP, maksimal 5 MB.</small></div>
+        <div class="vst" id="vst" data-v="0"><span class="vic" id="vic"></span><div><b id="vt">Belum terverifikasi</b><small id="vs">Isi nomor HP lalu masukkan kode OTP untuk memverifikasi akunmu.</small></div></div>
+        <div class="pfp"><div><b>Kelengkapan profil</b><small id="pfs">0 dari 6 terisi</small></div><div class="bar"><i id="pfb"></i></div></div>
+
+        <h3>Data diri</h3>
+        <div class="frow">
+          <label class="fld"><span>Nama tampilan</span><input id="f-nama" value="Alfred" maxlength="30" data-req></label>
+          <label class="fld"><span>Username <em>tidak dapat diubah</em></span><input value="alfred" readonly></label>
+          <div class="fld"><span>Nomor HP <em id="hpem">belum diverifikasi</em></span><div class="vrow"><input id="f-hp" type="tel" inputmode="tel" placeholder="08xx xxxx xxxx" autocomplete="tel" data-req><button class="btn btn-ghost" type="button" id="hp-go">Verifikasi</button></div></div>
+          <div class="otp" id="otp" hidden><div class="otp-h"><span class="otp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg></span><div><b>Masukkan kode OTP</b><small id="otp-s">Kode 6 digit dikirim ke nomor HP kamu.</small></div></div><div class="otp-r" id="otp-r" role="group" aria-label="Kode OTP 6 digit"><input class="ob" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1"><input class="ob" inputmode="numeric" maxlength="1" aria-label="Digit 2"><input class="ob" inputmode="numeric" maxlength="1" aria-label="Digit 3"><input class="ob" inputmode="numeric" maxlength="1" aria-label="Digit 4"><input class="ob" inputmode="numeric" maxlength="1" aria-label="Digit 5"><input class="ob" inputmode="numeric" maxlength="1" aria-label="Digit 6"></div><p class="otp-e" id="otp-e" hidden></p><button class="btn btn-red otp-ok" type="button" id="otp-ok">Verifikasi akun</button><button class="otp-rs" type="button" id="otp-rs" disabled>Kirim ulang kode</button></div>
+          <label class="fld"><span>Tanggal lahir</span><input id="f-lhr" type="date" data-req></label>
+          <label class="fld"><span>Kota</span><select id="f-kota" data-req><option value="">Pilih kota</option><option>Jakarta</option><option>Bandung</option><option>Surabaya</option><option>Medan</option><option>Makassar</option><option>Lainnya</option></select></label>
+        </div>
+        <label class="fld"><span>Bio <em id="bc">0/120</em></span><textarea id="f-bio" maxlength="120" placeholder="Ceritakan singkat soal kamu dan tim yang kamu dukung" data-req></textarea></label>
+
+        <h3>Favorit</h3>
+        <div class="fld"><span>Liga dan tim favorit</span><a class="fvlink" href="favorit.html"><div><b id="fvsum">Kelola favorit</b><small>Pertandingan liga dan tim yang lu ikuti naik ke atas di Beranda dan Jadwal</small></div><span>Kelola</span></a></div>
+
+        <div class="btns sticky"><span class="dirty" id="dirty" hidden>Ada perubahan yang belum disimpan</span><button class="btn btn-ghost" type="button" id="cancel">Batal</button><button class="btn btn-red" type="button" id="save">Simpan perubahan</button></div></section>
+      <section class="spn" id="s-pref" role="tabpanel" hidden><h2>Preferensi</h2>
+        <label class="fld"><span>Tema</span><select><option>Gelap</option><option>Terang</option><option>Ikuti perangkat</option></select></label>
+        <label class="fld"><span>Bahasa</span><select><option>Bahasa Indonesia</option><option>English</option></select></label>
+        <div class="srow"><span><b>Notifikasi pertandingan</b><small>Ingatkan saat pertandingan pilihanku mulai</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Notifikasi pertandingan"></button></div><div class="srow"><span><b>Notifikasi host</b><small>Kabari saat host yang kuikuti live</small></span><button class="sw" type="button" role="switch" aria-checked="true" aria-label="Notifikasi host"></button></div><div class="srow"><span><b>Info promo</b><small>Kabar Events dan hadiah</small></span><button class="sw" type="button" role="switch" aria-checked="false" aria-label="Info promo"></button></div>
+        <div class="btns"><button class="btn btn-red" type="button" data-t="Preferensi disimpan">Simpan</button></div></section>
+      <section class="spn" id="s-privasi" role="tabpanel" hidden><h2>Privasi dan keamanan</h2>
+        <label class="fld"><span>Kata sandi lama</span><input type="password"></label><label class="fld"><span>Kata sandi baru</span><input type="password"></label>
+        <div class="btns" style="margin-top:0"><button class="btn btn-red" type="button" data-t="Kata sandi diperbarui">Ubah kata sandi</button></div>
+        <div class="srow" style="margin-top:26px"><span><b class="danger">Hapus akun</b><small>Akun dan koin kamu akan dihapus permanen.</small></span><button class="btn btn-danger" type="button" data-t="Contoh: penghapusan akun belum aktif">Hapus akun</button></div></section>
+      <section class="spn" id="s-cache" role="tabpanel" hidden><h2>Hapus cache</h2><p class="hint" style="margin:-10px 0 18px;font-size:14px">Menghapus data sementara di perangkat ini. Kamu tetap masuk.</p><button class="btn btn-red" type="button" data-t="Cache dihapus">Hapus cache</button></section>
+      <section class="spn" id="s-masukan" role="tabpanel" hidden><h2>Masukan dan bantuan</h2><label class="fld"><span>Pesan untuk tim NOBARID</span><textarea placeholder="Ceritakan masukan atau kendala kamu"></textarea></label>
+        <div class="btns" style="margin-top:0"><a class="btn btn-ghost" href="bantuan.html">Buka Bantuan</a><button class="btn btn-red" type="button" data-t="Masukan terkirim, terima kasih">Kirim</button></div></section>
+      <section class="spn legal" id="s-kebijakan" role="tabpanel" hidden><h2>Kebijakan privasi</h2><p>Teks kebijakan privasi menyusul. Bagian ini hanya penanda tata letak.</p><p>Paragraf contoh kedua.</p></section>
+      <section class="spn legal" id="s-syarat" role="tabpanel" hidden><h2>Syarat dan ketentuan</h2><p>Teks syarat dan ketentuan menyusul. Bagian ini hanya penanda tata letak.</p><p>Paragraf contoh kedua.</p></section>
+    </div>
+  </div>
+</main><div class="toast" id="toast" role="status"></div>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+if(!NobarAuth.on()){location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()));}
+const btns=[...document.querySelectorAll('.snav button')];
+function show(k){btns.forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.querySelectorAll('.spn').forEach(s=>s.hidden=s.id!=='s-'+k);}
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+const t=new URLSearchParams(location.search).get('t');if(t&&document.getElementById('s-'+t))show(t);
+document.querySelectorAll('.sw').forEach(s=>s.addEventListener('click',()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true')));
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.t)));
+(function(){
+const hp=document.getElementById('f-hp'),go=document.getElementById('hp-go'),box=document.getElementById('otp'),ob=[...document.querySelectorAll('#otp-r .ob')],oi={get value(){return ob.map(x=>x.value).join('')},set value(v){ob.forEach((x,k)=>x.value=v[k]||'')},focus(){(ob.find(x=>!x.value)||ob[0]).focus()},select(){ob[0].focus()}},oe=document.getElementById('otp-e'),rs=document.getElementById('otp-rs'),st=document.getElementById('vst');
+const KV='nobar-verif';let tm=null;
+const CHK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',WARN='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>';
+const norm=v=>v.replace(/[^0-9]/g,'');
+function ok(){const n=norm(hp.value);return n.length>=9&&n.length<=14&&/^(0|62)8/.test(n);}
+function paint(v){st.dataset.v=v?'1':'0';document.getElementById('vic').innerHTML=v?CHK:WARN;document.getElementById('vt').textContent=v?'Terverifikasi':'Belum terverifikasi';document.getElementById('vs').textContent=v?'Nomor HP sudah diverifikasi lewat kode OTP.':'Isi nomor HP lalu masukkan kode OTP untuk memverifikasi akunmu.';document.getElementById('hpem').textContent=v?'terverifikasi':'belum diverifikasi';hp.readOnly=v;go.textContent=v?'Ganti nomor':'Verifikasi';go.disabled=false;}
+function count(){let t=30;rs.disabled=true;clearInterval(tm);rs.textContent='Kirim ulang dalam '+t+' dtk';tm=setInterval(()=>{t--;if(t<=0){clearInterval(tm);rs.disabled=false;rs.textContent='Kirim ulang kode';}else rs.textContent='Kirim ulang dalam '+t+' dtk';},1000);}
+function sendOtp(){box.hidden=false;oi.value='';ob.forEach(x=>x.classList.remove('f','bad'));oe.hidden=true;document.getElementById('otp-s').textContent='Kode 6 digit dikirim ke '+hp.value.trim()+'. (Prototipe: pakai kode 123456)';count();box.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>oi.focus(),350);}
+go.addEventListener('click',()=>{
+  if(st.dataset.v==='1'){try{localStorage.removeItem(KV)}catch(e){}hp.value='';paint(false);box.hidden=true;hp.focus();document.dispatchEvent(new Event('vchg'));toast('Nomor dilepas. Verifikasi lagi dengan nomor baru');return;}
+  if(!ok()){hp.setAttribute('aria-invalid','true');toast('Isi nomor HP yang valid, contoh 0812 3456 7890');hp.focus();return;}
+  hp.removeAttribute('aria-invalid');sendOtp();});
+rs.addEventListener('click',()=>{if(!rs.disabled){sendOtp();toast('Kode dikirim ulang');}});
+ob.forEach((x,k)=>{x.addEventListener('input',()=>{x.value=norm(x.value).slice(-1);oe.hidden=true;x.classList.toggle('f',!!x.value);if(x.value&&k<5)ob[k+1].focus();if(oi.value.length===6)verify();});
+  x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&k>0){ob[k-1].focus();ob[k-1].value='';ob[k-1].classList.remove('f');}if(e.key==='ArrowLeft'&&k>0)ob[k-1].focus();if(e.key==='ArrowRight'&&k<5)ob[k+1].focus();if(e.key==='Enter'){e.preventDefault();verify();}});
+  x.addEventListener('paste',e=>{const t=norm((e.clipboardData||window.clipboardData).getData('text')).slice(0,6);if(!t)return;e.preventDefault();oi.value=t;ob.forEach(y=>y.classList.toggle('f',!!y.value));(ob[Math.min(t.length,5)]).focus();if(t.length===6)verify();});
+  x.addEventListener('focus',()=>x.select());});
+function verify(){if(oi.value.length<6){oe.textContent='Masukkan 6 digit kode.';oe.hidden=false;return;}
+  if(oi.value!=='123456'){oe.textContent='Kode salah. Cek lagi atau kirim ulang kode.';oe.hidden=false;ob.forEach(x=>{x.classList.add('bad')});setTimeout(()=>{oi.value='';ob.forEach(x=>x.classList.remove('bad','f'));ob[0].focus();},650);return;}
+  clearInterval(tm);try{localStorage.setItem(KV,hp.value.trim())}catch(e){}box.hidden=true;paint(true);document.dispatchEvent(new Event('vchg'));toast('Akun terverifikasi');}
+document.getElementById('otp-ok').addEventListener('click',verify);
+hp.addEventListener('keydown',e=>{if(e.key==='Enter'&&st.dataset.v!=='1'){e.preventDefault();go.click();}});
+let sv=null;try{sv=localStorage.getItem(KV)}catch(e){}
+if(sv){hp.value=sv;paint(true);}else paint(false);
+})();
+(function(){
+const P=document.getElementById('s-profil'),req=[...P.querySelectorAll('[data-req]')],dirty=document.getElementById('dirty');
+const bio=document.getElementById('f-bio');
+function prog(){const n=req.filter(e=>e.value.trim()).length;document.getElementById('pfs').textContent=n+' dari '+req.length+' terisi';document.getElementById('pfb').style.width=(n/req.length*100)+'%';document.getElementById('bc').textContent=bio.value.length+'/120';}
+function mark(){dirty.hidden=false;}document.addEventListener('vchg',()=>prog());
+P.querySelectorAll('input:not([readonly]),select,textarea').forEach(e=>{e.addEventListener('input',()=>{prog();mark()});e.addEventListener('change',()=>{prog();mark()});});
+P.querySelectorAll('[data-multi] button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');mark();}));
+document.getElementById('f-nama').addEventListener('input',e=>{document.getElementById('pn').textContent=e.target.value.trim()||'Tanpa nama'});
+document.getElementById('save').addEventListener('click',()=>{if(!document.getElementById('f-nama').value.trim()){toast('Nama tampilan wajib diisi');return}dirty.hidden=true;toast('Perubahan disimpan')});
+const snap=[...P.querySelectorAll('input:not([readonly]),select,textarea')].map(e=>[e,e.type==='checkbox'||e.type==='radio'?e.checked:e.value]),snapM=[...P.querySelectorAll('[data-multi] button')].map(b=>[b,b.getAttribute('aria-pressed')]);
+document.getElementById('cancel').addEventListener('click',()=>{snap.forEach(s=>{if(s[0].type==='checkbox'||s[0].type==='radio')s[0].checked=s[1];else s[0].value=s[1];});snapM.forEach(s=>s[0].setAttribute('aria-pressed',s[1]));document.getElementById('pn').textContent=document.getElementById('f-nama').value.trim()||'Tanpa nama';prog();dirty.hidden=true;toast('Perubahan dibatalkan')});
+prog();})();
+
+document.getElementById('pf').addEventListener('click',()=>toast('Contoh: unggah foto belum aktif'));
+function toast(t){if(Date.now()-(window._tb||0)<400)return;const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>e.classList.remove('on'),2200);}
+
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

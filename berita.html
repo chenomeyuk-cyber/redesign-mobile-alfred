@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Berita (prototipe)</title>
+<meta name="description" content="Berita olahraga terbaru di NOBARID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Judul, ringkasan, jam terbit, penulis = CONTOH (dari mockup Yudi + tambahan), bukan berita asli. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html" aria-current="page">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg">
+  <div class="mast"><h1>Berita</h1><div class="dt">Rabu, 16 Desember 2026<br>Kabar olahraga dan siaran</div></div>
+  <div class="ntabs" id="nt" role="tablist" aria-label="Kategori berita"><button type="button" role="tab" aria-selected="true" data-s="all">Terbaru</button><button type="button" role="tab" aria-selected="false" data-s="soccer">Sepak bola</button><button type="button" role="tab" aria-selected="false" data-s="esport">E-Sport</button><button type="button" role="tab" aria-selected="false" data-s="badminton">Bulutangkis</button><button type="button" role="tab" aria-selected="false" data-s="volley">Voli</button></div>
+  <section class="ntop" id="top" aria-label="Berita utama">
+    <a class="nl" href="berita-detail.html"><span class="nimg"><img src="assets/img/news-01.jpg" alt=""></span><div style="margin-top:18px"><span class="kick">Indonesian Super League</span><h2 style="margin-top:0">Persebaya vs Persib: preview laga panas malam ini</h2><p>Susunan pemain, form lima laga terakhir, dan cara nonton bareng Om Bewok dan Bang Dara.</p><div class="byl"><b>Redaksi NOBARID</b><i>·</i><span>Hari ini, 14.20 WIB</span><i>·</i><span>3 menit baca</span></div></div></a>
+    <div class="n2s"><a class="n2" href="berita-detail.html"><span class="nimg"><img src="assets/img/news-02.jpg" alt=""></span><span class="kick" style="margin-top:12px;margin-bottom:0">Liga</span><h3 style="margin-top:6px">Persebaya tahan Persib, laga ditentukan babak kedua</h3><div class="byl"><b>Redaksi NOBARID</b><i>·</i><span>Hari ini, 13.05 WIB</span><i>·</i><span>2 menit baca</span></div></a><a class="n2" href="berita-detail.html"><span class="nimg"><img src="assets/img/news-03.jpg" alt=""></span><span class="kick" style="margin-top:12px;margin-bottom:0">Asia</span><h3 style="margin-top:6px">Johor Darul Ta'zim siap hadapi Terengganu di derbi</h3><div class="byl"><b>Redaksi NOBARID</b><i>·</i><span>Hari ini, 11.40 WIB</span><i>·</i><span>2 menit baca</span></div></a></div>
+    <aside class="pop"><h2>Terpopuler</h2><a href="berita-detail.html"><span class="no num">1</span><span><b>Persebaya vs Persib: preview laga panas malam ini</b><small>Indonesian Super League</small></span></a><a href="berita-detail.html"><span class="no num">2</span><span><b>MPL Indonesia: tim unggulan buka pekan dengan kemenangan</b><small>E-Sport</small></span></a><a href="berita-detail.html"><span class="no num">3</span><span><b>Persebaya tahan Persib, laga ditentukan babak kedua</b><small>Liga</small></span></a><a href="berita-detail.html"><span class="no num">4</span><span><b>Juventus kunjungi Atalanta, bek utama kembali</b><small>Serie A</small></span></a><a href="berita-detail.html"><span class="no num">5</span><span><b>Ganda putra Indonesia melaju ke semifinal</b><small>Bulutangkis</small></span></a></aside>
+  </section>
+  <div class="nbody">
+    <section aria-label="Berita terbaru"><div class="nsec"><h2 id="lt">Terbaru</h2><span id="lc"></span></div><div id="nl"><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">13.05<small>Hari ini</small></time><div><span class="kick">Liga</span><h3>Persebaya tahan Persib, laga ditentukan babak kedua</h3><p>Kedua tim berbagi poin di paruh pertama dengan banyak peluang.</p></div><span class="nimg"><img src="assets/img/news-02.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">11.40<small>Hari ini</small></time><div><span class="kick">Asia</span><h3>Johor Darul Ta'zim siap hadapi Terengganu di derbi</h3><p>Pelatih menyebut ritme tim sedang bagus menjelang laga.</p></div><span class="nimg"><img src="assets/img/news-03.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="esport"><time datetime="2026-12-16">10.15<small>Hari ini</small></time><div><span class="kick">E-Sport</span><h3>MPL Indonesia: tim unggulan buka pekan dengan kemenangan</h3><p>Rangkuman hasil pekan ini dan klasemen terbaru.</p></div><span class="nimg"><img src="assets/img/news-05.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="badminton"><time datetime="2026-12-16">09.30<small>Hari ini</small></time><div><span class="kick">Bulutangkis</span><h3>Ganda putra Indonesia melaju ke semifinal</h3><p>Dua gim langsung tanpa drama di Indonesia Masters.</p></div><span class="nimg"><img src="assets/img/news-06.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">21.10<small>Kemarin</small></time><div><span class="kick">Serie A</span><h3>Juventus kunjungi Atalanta, bek utama kembali</h3><p>Skuad inti sudah lengkap menjelang laga akhir pekan.</p></div><span class="nimg"><img src="assets/img/news-04.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="volley"><time datetime="2026-12-16">19.45<small>Kemarin</small></time><div><span class="kick">Voli</span><h3>Jadwal final four sudah keluar</h3><p>Empat tim saling bertemu akhir pekan ini.</p></div><span class="nimg"><img src="assets/img/news-07.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">17.20<small>Kemarin</small></time><div><span class="kick">Liga</span><h3>Hasil pekan ini: tiga tim puncak menang</h3><p>Rangkuman skor dan klasemen terbaru.</p></div><span class="nimg"><img src="assets/img/news-09.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="other"><time datetime="2026-12-16">15.00<small>Kemarin</small></time><div><span class="kick">Kriket</span><h3>India A menang tipis atas Nepal di laga pembuka</h3><p>Pertandingan ketat sampai over terakhir.</p></div><span class="nimg"><img src="assets/img/news-08.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">12.30<small>Kemarin</small></time><div><span class="kick">Champions League</span><h3>Drawing fase gugur: ini lawan yang menunggu</h3><p>Peta pertemuan 16 besar dan jadwal leg pertama.</p></div><span class="nimg"><img src="assets/img/news-10.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="esport"><time datetime="2026-12-16">10.50<small>Kemarin</small></time><div><span class="kick">E-Sport</span><h3>Dota 2: tim Eropa kuasai klasemen sementara</h3><p>Tiga seri terakhir menentukan tempat di babak utama.</p></div><span class="nimg"><img src="assets/img/news-11.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="badminton"><time datetime="2026-12-16">20.15<small>14 Des</small></time><div><span class="kick">Bulutangkis</span><h3>Tunggal putri unggulan tersingkir di putaran kedua</h3><p>Pertandingan tiga gim yang berlangsung lebih dari satu jam.</p></div><span class="nimg"><img src="assets/img/news-12.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="volley"><time datetime="2026-12-16">18.00<small>14 Des</small></time><div><span class="kick">Voli</span><h3>Proliga: tim tuan rumah menang straight set</h3><p>Kemenangan keempat beruntun di kandang sendiri.</p></div><span class="nimg"><img src="assets/img/news-13.jpg" alt="" loading="lazy"></span></a><a class="nrow" href="berita-detail.html" data-sp="soccer"><time datetime="2026-12-16">16.40<small>14 Des</small></time><div><span class="kick">Premier League</span><h3>Daftar pemain yang absen pekan depan</h3><p>Cedera dan akumulasi kartu mengubah susunan pemain beberapa klub.</p></div><span class="nimg"><img src="assets/img/news-14.jpg" alt="" loading="lazy"></span></a></div>
+      <p class="empty big" id="nem" hidden>Belum ada berita di kategori ini.</p></section>
+    <aside class="nside">
+      <div><div class="sbh">Sedang live</div><a class="mini" href="nonton.html"><span class="nimg"><img src="assets/img/stream-01.webp" alt=""></span><span><b>Dewa United FC vs Persita Tangerang</b><small class="num" style="color:var(--fl)">4K menonton</small></span></a><a class="mini" href="nonton.html"><span class="nimg"><span class="qg" style="--wm:url(sports/cricket.svg)"></span></span><span><b>India A vs Nepal</b><small class="num" style="color:var(--fl)">8K menonton</small></span></a><a class="mini" href="nonton.html"><span class="nimg"><span class="qg" style="--wm:url(sports/esport.svg)"></span></span><span><b>Inner Circle x Insanity vs Team Allied</b><small class="num" style="color:var(--fl)">7K menonton</small></span></a></div>
+      <div class="sch"><div class="sbh">Jadwal hari ini</div><a href="jadwal-detail.html"><time class="lv">LIVE</time><span><b>Dewa United vs Persita</b><small>Indonesian Super League</small></span></a><a href="jadwal-detail.html"><time>21.00</time><span><b>Bayern vs Köln</b><small>Bundesliga</small></span></a><a href="jadwal-detail.html"><time>23.00</time><span><b>Arsenal vs Chelsea</b><small>Premier League</small></span></a><a href="jadwal-detail.html"><time>19.30</time><span><b>Fajar Alfian vs Kim Won Ho</b><small>Indonesia Masters</small></span></a><div style="padding-top:14px"><a class="link-r" href="jadwal.html" style="display:inline">Lihat jadwal lengkap</a></div></div>
+    </aside>
+  </div>
+  <p class="ncred">Foto ilustrasi dari Wikimedia Commons (lisensi CC BY-SA, CC0, atau domain publik), bukan foto dari artikel aslinya. Kredit lengkap ada di assets/img/news-credits.json.</p>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+const tabs=[...document.querySelectorAll('#nt button')],rows=[...document.querySelectorAll('.nrow')],$=id=>document.getElementById(id);
+const NM={all:'Terbaru',soccer:'Sepak bola',esport:'E-Sport',badminton:'Bulutangkis',volley:'Voli'};
+function apply(s){tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.s===s));
+  let n=0;rows.forEach(r=>{const ok=s==='all'||r.dataset.sp===s;r.hidden=!ok;if(ok)n++;});
+  $('top').hidden=s!=='all';$('lt').textContent=NM[s];$('lc').textContent=n+' berita';$('nem').hidden=n>0;}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>apply(t.dataset.s));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];apply(n.dataset.s);n.focus();}});});
+apply('all');
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

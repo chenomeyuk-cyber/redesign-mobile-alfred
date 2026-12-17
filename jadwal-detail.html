@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Detail pertandingan (prototipe)</title>
+<meta name="description" content="Skor, kejadian, statistik, dan susunan pemain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Halaman ini memakai ?m=<nomor>. DATA ASLI: skor, logo, statistik 7 laga live. CONTOH: menit gol/kartu/pergantian, nomor pemain, statistik per babak, susunan pemain. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html" aria-current="page">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="md" id="md">
+  <header class="md-hero" id="hd"></header>
+  <div class="wrap md-wrap">
+    <div class="md-tabs" id="tabs" role="tablist" aria-label="Detail pertandingan"></div>
+    <div class="md-grid"><div class="md-main" id="mm"></div><aside class="md-side" id="sd"></aside></div>
+  </div>
+  <div class="md-cta" id="cta"></div>
+</main>
+<script src="assets/matches.js"></script>
+<script src="assets/match-lib.js"></script>
+<div class="toast" id="toast" role="status"></div>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+/* Detail pertandingan: layout mengikuti aplikasi NOBAR (prototype-v9): hero merah, tab Ringkasan/Susunan/Statistik/Klasemen, tombol Tonton.
+   DATA ASLI: skor, logo, statistik 7 laga live. CONTOH/ASUMSI: menit dan nomor kejadian, statistik laga lain, statistik per babak, susunan pemain,
+   5 laga terakhir, adu angka, klasemen. */
+const $=id=>document.getElementById(id), esc=NB.esc, MS=NB.matches, IC=NB.ic;
+const DAYN=['Senin, 14 Des 2026','Selasa, 15 Des 2026','Rabu, 16 Des 2026','Kamis, 17 Des 2026','Jumat, 18 Des 2026','Sabtu, 19 Des 2026','Minggu, 20 Des 2026'];
+const q=+new URLSearchParams(location.search).get('m');
+const m=MS[q]&&q>=0?MS[q]:MS[0];
+const s=NB.score(m),d=NB.detail(m);
+const STAR='<svg viewBox="0 0 24 24" width="20" height="20"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const BACKI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>';
+const TV='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const BELL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+document.title='NOBARID | '+m.h+' vs '+m.a+' (prototipe)';
+function hs(x){let v=2166136261;for(let i=0;i<x.length;i++){v^=x.charCodeAt(i);v=Math.imul(v,16777619);}return v>>>0;}
+
+/* ---------- hero */
+const PLUS='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',CHK='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const follow=n=>'<button class="md-follow" type="button" data-t="'+esc(n)+'" aria-pressed="'+NF.hasT(n)+'">'+(NF.hasT(n)?CHK+'Mengikuti':PLUS+'Ikuti')+'</button>';
+const ini=n=>String(n||'').replace(/[^A-Za-z\u00C0-\u024F ]/g,'').split(/ +/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const crest=(l,c,n)=>l?'<img class="'+c+'" src="'+l+'" alt="">':'<span class="'+c+' ph0" aria-hidden="true">'+ini(n)+'</span>';
+const goals=side=>d.events.filter(e=>e.k==='goal'&&e.s===side).map(e=>'<span class="num">Pemain #'+e.n+' '+e.t+'\'</span>').join('');
+const pill=m.st==='live'?'<span class="md-pill lv"><i></i>'+(m.mn==='HT'?'Turun minum':'LIVE '+NB.mmt(m))+'</span>':m.st==='up'?'<span class="md-pill">'+DAYN[m.d].split(',')[0]+', '+m.t+' WIB</span>':'<span class="md-pill end">Selesai</span>';
+const mid=m.st==='up'?'<div class="md-sc up"><span class="vs">VS</span>'+pill+'</div>':'<div class="md-sc"><b class="num">'+s[0]+'</b><i>:</i><b class="num">'+s[1]+'</b>'+pill+'</div>';
+const scorers=m.st!=='up'&&(goals('h')||goals('a'))?'<div class="md-gl"><div class="h">'+goals('h')+'</div><span>'+IC.goal+'</span><div class="a">'+goals('a')+'</div></div>':'';
+$('hd').innerHTML='<div class="md-wm l" style="background-image:url('+(m.hl||'')+')"></div><div class="md-wm r" style="background-image:url('+(m.al||'')+')"></div>'
+ +'<div class="wrap"><div class="md-top"><a class="md-rd" href="jadwal.html" aria-label="Kembali ke jadwal">'+BACKI+'</a>'
+ +'<span class="md-lg">'+(m.lgl?'<img src="'+m.lgl+'" alt="">':'')+esc(m.lg)+'</span>'
+ +'<span class="md-ra"><button class="md-rd" id="shr" type="button" aria-label="Bagikan"><svg class="ico"><use href="#i-share"/></svg></button><button class="md-rd" id="fv" type="button" aria-label="Ikuti liga" title="Ikuti liga" aria-pressed="'+NF.hasL(m.lg)+'">'+STAR+'</button></span></div>'
+ +'<div class="md-teams"><div class="md-tm">'+crest(m.hl,'cr',m.h)+'<b>'+esc(m.h)+'</b>'+follow(m.h)+'</div>'+mid+'<div class="md-tm">'+crest(m.al,'cr',m.a)+'<b>'+esc(m.a)+'</b>'+follow(m.a)+'</div></div>'
+ +'<div class="md-when">'+DAYN[m.d]+(m.t?' · '+m.t+' WIB':'')+'</div>'+scorers+'</div>';
+
+/* ---------- panel: Ringkasan / Pratinjau */
+const LNAME={goal:'Gol',yc:'Kartu kuning',rc:'Kartu merah'};
+const LM=d.events.filter(e=>e.k==='goal'||e.k==='yc'||e.k==='rc');
+function lane(){
+  const mk=LM.map((e,i)=>'<button type="button" class="mk '+e.k+' '+e.s+'" data-i="'+i+'" style="left:'+Math.min(98,Math.max(1,e.t/90*100)).toFixed(1)+'%" aria-label="'+LNAME[e.k]+' menit '+e.t+', pemain #'+e.n+'"></button>').join('');
+  return '<section class="md-card"><h3>Alur pertandingan</h3><div class="side">'+crest(m.hl,'sc',m.h)+esc(m.h)+'</div><div class="lane">'+mk+'<u></u><div class="mpop" id="mpop" role="status" hidden></div></div><div class="ticks"><span>0\'</span><span>45\'</span><span>90\'</span></div><div class="side">'+crest(m.al,'sc',m.a)+esc(m.a)+'</div>'
+   +'<p class="lg2"><i class="k goal"></i>Gol<i class="k yc"></i>Kartu kuning<i class="k rc"></i>Kartu merah</p>'+(LM.length?'<p class="lhint"><span class="hv">Arahkan kursor atau klik</span><span class="tp">Ketuk</span> penanda untuk lihat detail kejadian.</p>':'')+'</section>';
+}
+/* popup penanda: desktop hover atau klik, HP klik */
+let pin=null;
+function showPop(btn){
+  const pop=$('mpop');if(!pop||!btn)return;
+  const e=LM[+btn.dataset.i], team=e.s==='h'?m.h:m.a;
+  pop.innerHTML='<span class="pm num">'+e.t+'\'</span><span class="pi">'+IC[e.k]+'</span><span class="pw"><b>'+LNAME[e.k]+' · Pemain #'+e.n+'</b><small>'+esc(team)+(e.k==='goal'&&e.r?' · skor '+e.r.replace('-',' - '):'')+'</small></span>';
+  pop.className='mpop '+e.s;pop.hidden=false;
+  const lane=pop.parentElement,lw=lane.clientWidth,x=btn.offsetLeft,pw=pop.offsetWidth;
+  pop.style.left=Math.max(0,Math.min(lw-pw,x-pw/2))+'px';
+  pop.style.setProperty('--ax',(x-Math.max(0,Math.min(lw-pw,x-pw/2)))+'px');
+  lane.querySelectorAll('.mk.on').forEach(k=>k.classList.remove('on'));btn.classList.add('on');
+}
+function hidePop(){const pop=$('mpop');if(!pop)return;pop.hidden=true;document.querySelectorAll('.mk.on').forEach(k=>k.classList.remove('on'));pin=null;}
+document.addEventListener('mouseover',ev=>{const b=ev.target.closest&&ev.target.closest('.mk');if(b&&matchMedia('(hover:hover)').matches)showPop(b);});
+document.addEventListener('mouseout',ev=>{const b=ev.target.closest&&ev.target.closest('.mk');if(b&&!pin&&matchMedia('(hover:hover)').matches)hidePop();});
+document.addEventListener('focusin',ev=>{const b=ev.target.closest&&ev.target.closest('.mk');if(b)showPop(b);});
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.mk');
+  if(b){if(pin===b){hidePop();return;}pin=b;showPop(b);return;}
+  if(!ev.target.closest('.mpop'))hidePop();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hidePop();});
+function evRows(){
+  if(!d.events.length)return '<p class="md-empty">Belum ada kejadian.</p>';
+  const T={goal:'Gol',yc:'Kartu kuning',rc:'Kartu merah',sub:'Pergantian'};
+  const L=d.events.slice().reverse(), out=[];let ht=false;
+  L.forEach(e=>{
+    if(!ht&&e.t<=45&&d.ht&&m.mn!=='HT'){ht=true;out.push('<div class="ht">Turun minum '+d.ht.replace('-',' - ')+'</div>');}
+    const w=e.k==='sub'?'Pemain #'+e.n+' masuk':'Pemain #'+e.n, sm=e.k==='sub'?'Gantikan #'+e.o:T[e.k];
+    out.push('<div class="mev '+e.s+' '+e.k+'"><span class="min num">'+e.t+'\'</span><span class="ico">'+IC[e.k]+'</span><span class="who"><b>'+w+'</b><small>'+sm+'</small></span>'+(e.r?'<strong class="num">'+e.r.replace('-',' - ')+'</strong>':'')+'</div>');
+  });
+  return '<div class="tl">'+out.join('')+'</div>';
+}
+function form(name){
+  const r=['W','W','L','D','W','L','D','W','W','L'];let o='';
+  for(let i=0;i<5;i++){const k=r[(hs(name+i)>>>3)%10];o+='<i class="'+k+'">'+({W:'M',D:'S',L:'K'})[k]+'</i>';}
+  return o;
+}
+function pratinjau(){
+  const rk=n=>1+hs(n)%12, pts=n=>6+hs(n+'p')%14, gp=n=>(1+(hs(n+'g')%30)/10).toFixed(1);
+  const bar=(a,b)=>{const mx=Math.max(a,b)||1;return '<p><s><i style="width:'+(a/mx*100)+'%"></i></s><s><i style="width:'+(b/mx*100)+'%"></i></s></p>';};
+  const row=(l,a,b,lowGood)=>{const ha=lowGood?+a<+b:+a>+b,hb=lowGood?+b<+a:+b>+a;return '<div class="stat"><div><b class="num'+(ha?' hi':'')+'">'+a+'</b><span>'+l+'</span><b class="num'+(hb?' hi':'')+'">'+b+'</b></div>'+bar(+a,+b)+'</div>';};
+  return '<section class="md-card"><h3>5 laga terakhir di liga ini</h3>'
+   +'<div class="frm">'+crest(m.hl,'sc',m.h)+'<span>'+esc(m.h)+'<small>Peringkat '+rk(m.h)+'</small></span><span class="form">'+form(m.h)+'</span></div>'
+   +'<div class="frm">'+crest(m.al,'sc',m.a)+'<span>'+esc(m.a)+'<small>Peringkat '+rk(m.a)+'</small></span><span class="form">'+form(m.a)+'</span></div></section>'
+   +'<section class="md-card"><h3>Adu angka musim ini</h3>'+row('Poin',pts(m.h),pts(m.a))+row('Gol per laga',gp(m.h),gp(m.a))+row('Kemasukan per laga',gp(m.h+'x'),gp(m.a+'x'),1)+'</section>';
+}
+function info(){
+  const stx=m.st==='live'?(m.mn==='HT'?'sedang turun minum':'sedang berlangsung (menit '+parseInt(m.mn)+')'):m.st==='up'?'akan dimainkan':'sudah selesai';
+  const when=DAYN[m.d]+(m.t?' pukul '+m.t+' WIB':'');
+  return '<section class="md-card"><h3>Info pertandingan</h3>'
+   +'<p class="mi"><b>Tentang pertandingan</b> '+esc(m.h)+' vs '+esc(m.a)+' '+stx+' di '+esc(m.lg)+'. '+(m.st==='up'?'Pertandingan ini dijadwalkan ':'Pertandingan ini digelar ')+'pada '+when+'. Di NOBARID kamu bisa menonton siarannya dan membuka statistik, susunan pemain, dan klasemen di halaman ini.</p>'
+   +'<p class="mi"><b>Lihat juga:</b> <a href="jadwal-detail.html?m='+m.id+'&t=3">H2H '+esc(m.h)+' vs '+esc(m.a)+'</a> &middot; <a href="jadwal.html">Prediksi '+esc(m.h)+' vs '+esc(m.a)+'</a> &middot; <a href="jadwal.html">Jadwal '+esc(m.h)+'</a> &middot; <a href="jadwal.html">Jadwal '+esc(m.a)+'</a></p>'
+   +'<p class="mi"><b>Detail pertandingan:</b><span class="dt">Kompetisi: '+esc(m.lg)+'</span><span class="dt">Nama: '+esc(m.h)+' vs '+esc(m.a)+'</span><span class="dt">Tanggal: '+DAYN[m.d]+'</span>'+(m.t?'<span class="dt">Waktu: '+m.t+' WIB</span>':'')+'<span class="dt">Status: '+(m.st==='live'?(m.mn==='HT'?'Turun minum':'Live, menit '+parseInt(m.mn)):m.st==='up'?'Akan datang':'Selesai')+'</span></p></section>';
+}
+const P0=()=>m.st==='up'?pratinjau()+info():lane()+'<section class="md-card"><h3>Kejadian</h3>'+evRows()+'</section>'+info();
+
+/* ---------- Susunan */
+const P1=()=>'<section class="md-card"><h3>Susunan pemain</h3>'+NB.lineup(m)+'</section>';
+const NONE=(t,p)=>'<div class="md-none"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m12 8 3.8 2.8-1.5 4.5H9.7l-1.5-4.5zM12 8V3.6M15.8 10.8l4.4-1.4M14.3 15.3l2.7 3.8M9.7 15.3 7 19.1M8.2 10.8 3.8 9.4"/></svg><h3>'+t+'</h3><p>'+p+'</p></div>';
+
+/* ---------- Statistik */
+let part='full';
+function P2(){
+  if(m.st==='up')return NONE('Statistik belum ada','Angkanya muncul begitu laga dimulai.');
+  if(!d.stats)return NONE('Statistik belum tersedia','Pertandingan ini belum punya data statistik.');
+  const st=NB.half(d.stats,part), pos=st['Ball possession']||[50,50];
+  st['Total']=['Shots on target','Shots off target','Blocked shots'].reduce((a,k)=>[a[0]+((st[k]||[0,0])[0]),a[1]+((st[k]||[0,0])[1])],[0,0]);
+  const rows=NB.rows.filter(r=>!r[2]&&st[r[0]]&&!((r[0]==='Attacks'||r[0]==='Dangerous Attack')&&!st[r[0]][0]&&!st[r[0]][1])).map(r=>{
+    const v=st[r[0]],a=v[0],b=v[1],mx=Math.max(a,b)||1,low=r[0]==='Yellow card'||r[0]==='Red card';
+    const ha=!low&&a>b,hb=!low&&b>a;
+    return '<div class="stat"><div><b class="num'+(ha?' hi':'')+'">'+a+'</b><span>'+r[1]+'</span><b class="num'+(hb?' hi':'')+'">'+b+'</b></div><p><s><i style="width:'+(a/mx*100)+'%"></i></s><s><i style="width:'+(b/mx*100)+'%"></i></s></p></div>';
+  }).join('');
+  return '<div class="ptabs" role="tablist" aria-label="Babak">'+[['full','Pertandingan'],['h1','Babak 1'],['h2','Babak 2']].map(x=>'<button class="ptab" role="tab" aria-selected="'+(part===x[0])+'" data-p="'+x[0]+'" type="button">'+x[1]+'</button>').join('')+'</div>'
+   +'<section class="md-card poss"><h3>Penguasaan bola</h3><div class="ring" style="--p:'+pos[0]+'">'+crest(m.hl,'cr2',m.h)+'</div><div class="pnum"><span><b class="num">'+pos[0]+'%</b>'+esc(m.h)+'</span><span class="w"><b class="num">'+pos[1]+'%</b>'+esc(m.a)+'</span></div></section>'
+   +'<section class="md-card"><h3>Statistik pertandingan</h3>'+rows+'</section>';
+}
+
+/* ---------- H2H (CONTOH: hasil pertemuan dibuat deterministik dari nama tim, bukan data asli) */
+function P_H2H(){
+  const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const L=[];
+  for(let i=0;i<10;i++){
+    const swap=i%2===1, hg=hs(m.h+m.a+'h'+i)%4, ag=hs(m.h+m.a+'a'+i)%3;
+    const tm=11-(i*5+3), mon=((tm%12)+12)%12, yr=2026+Math.floor(tm/12);
+    L.push({i:i,hs:swap?ag:hg,as:swap?hg:ag,swap:swap,d:(1+hs('d'+m.h+i)%27)+' '+BL[mon]+' '+yr});
+  }
+  // hasil dari sudut pandang tuan rumah laga ini (m.h): swap berarti m.h tamu pada pertemuan itu
+  let w=0,dr=0,l=0,gf=0,ga=0;
+  L.forEach(r=>{const a=r.swap?r.as:r.hs, b=r.swap?r.hs:r.as; gf+=a; ga+=b; a>b?w++:a<b?l++:dr++;});
+  const tot=L.length, pc=n=>Math.round(n/tot*100);
+  const sum='<section class="md-card"><h3>Rekor pertemuan</h3><div class="h2sum"><div><b class="num">'+w+'</b><span>'+esc(m.h)+' menang</span></div><div class="dr"><b class="num">'+dr+'</b><span>Seri</span></div><div class="aw"><b class="num">'+l+'</b><span>'+esc(m.a)+' menang</span></div></div>'
+   +'<div class="h2bar"><i style="width:'+pc(w)+'%"></i><i class="d" style="width:'+pc(dr)+'%"></i><i class="a" style="width:'+(100-pc(w)-pc(dr))+'%"></i></div>'
+   +'<p class="h2n">'+tot+' pertemuan terakhir, rata-rata '+((gf+ga)/tot).toFixed(1)+' gol per laga.</p></section>';
+  const rows=L.slice(0,6).map(r=>{const ht=r.swap?m.a:m.h, at=r.swap?m.h:m.a, a=r.swap?r.as:r.hs, b=r.swap?r.hs:r.as, res=a>b?'W':a<b?'L':'D';
+    return '<div class="h2r"><span class="h2d">'+r.d+'<small>'+esc(m.lg)+'</small></span><span class="h2t r">'+esc(ht)+'</span><b class="h2s num">'+r.hs+' - '+r.as+'</b><span class="h2t">'+esc(at)+'</span><i class="'+res+'">'+({W:'M',D:'S',L:'K'})[res]+'</i></div>';}).join('');
+  return sum+'<section class="md-card"><h3>Pertemuan terakhir</h3>'+rows+'<p class="h2n">Huruf M/S/K di kanan menunjukkan hasil untuk '+esc(m.h)+'.</p></section>';
+}
+
+/* ---------- Klasemen (CONTOH) */
+function P3(){
+  const T=[];MS.filter(x=>x.lg===m.lg).forEach(x=>{[[x.h,x.hl],[x.a,x.al]].forEach(t=>{if(!T.some(y=>y[0]===t[0]))T.push(t);});});
+  if(T.length<4)return NONE('Klasemen belum tersedia','Liga ini belum punya data klasemen.');
+  const rows=T.map(t=>{const mp=6+hs(t[0]+'m')%5,w=hs(t[0]+'w')%(mp+1),dr=hs(t[0]+'d')%(mp-w+1),gd=(hs(t[0]+'x')%15)-5;return {n:t[0],l:t[1],mp:mp,gd:gd,p:w*3+dr};}).sort((a,b)=>b.p-a.p||b.gd-a.gd);
+  return '<section class="md-card flush"><table><tr><th>#</th><th>Tim</th><th>Main</th><th>+/-</th><th>Poin</th></tr>'+rows.map((r,i)=>'<tr'+(r.n===m.h||r.n===m.a?' class="on"':'')+'><td>'+(i+1)+'</td><td>'+crest(r.l,'sc',r.n)+'<span>'+esc(r.n)+'</span></td><td>'+r.mp+'</td><td>'+(r.gd>0?'+':'')+r.gd+'</td><td><b>'+r.p+'</b></td></tr>').join('')+'</table></section>';
+}
+
+/* ---------- tab */
+const TABS=[[m.st==='up'?'Pratinjau':'Ringkasan',P0],['Susunan',()=>m.lu?P1():NONE('Susunan belum keluar','Yuk, cek lagi mendekati kickoff.')],['Statistik',P2],['H2H',P_H2H],['Klasemen',P3]];
+let cur=+(new URLSearchParams(location.search).get('t')||0);if(!(cur>=0&&cur<5))cur=0;
+function draw(){
+  $('tabs').innerHTML=TABS.map((t,i)=>'<button class="md-tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'" type="button">'+t[0]+'</button>').join('');
+  $('mm').innerHTML=TABS[cur][1]();
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.md-tab');if(!b)return;cur=+b.dataset.i;draw();});
+$('mm').addEventListener('click',e=>{const b=e.target.closest('.ptab');if(!b)return;part=b.dataset.p;draw();});
+
+/* ---------- sisi desktop + CTA */
+const CH=m.ch||[['NOBAR ID','avatar-04.webp',m.v||'']];
+const cta=m.st==='live'?'<a class="md-btn" href="nonton.html">'+TV+'Tonton di NOBARID</a>':m.st==='up'?'<button class="md-btn" type="button" data-rem>'+BELL+'<span>Ingatkan saya</span></button>':'<a class="md-btn" href="nonton.html">'+TV+'Tonton siaran ulang</a>';
+$('cta').innerHTML=cta;
+const chans=m.st==='live'?CH.map(c=>'<a class="chp" href="nonton.html"><img src="assets/img/'+c[1]+'" alt=""><b>'+esc(c[0])+'</b><small class="num"><i></i>'+c[2]+'</small></a>').join(''):m.st==='end'?'<a class="chp" href="nonton.html"><img src="assets/img/avatar-04.webp" alt=""><b>NOBAR ID</b><small class="num">'+m.v+' ditonton</small></a>':'';
+const oth=MS.filter(x=>x.lg===m.lg&&x.d===m.d&&x.id!==m.id).slice(0,4);
+$('sd').innerHTML='<section class="md-card side-cta"><h3>'+(m.st==='live'?'Sedang disiarkan':m.st==='up'?'Siaran dijadwalkan':'Siaran ulang')+'</h3>'+chans+cta+'</section>'
+ +(oth.length?'<section class="md-card"><h3>Pertandingan lain di '+esc(m.lg)+'</h3>'+oth.map(x=>{const t=NB.score(x);return '<a class="orow" href="jadwal-detail.html?m='+x.id+'"><span class="o1">'+(x.st==='live'?'<b class="lvt num">'+NB.mmt(x)+'</b>':x.st==='up'?'<span class="num">'+x.t+'</span>':'<span>FT</span>')+'</span><span class="o2">'+esc(x.h)+'</span><span class="o3 num">'+(x.st==='up'?'vs':t[0]+' - '+t[1])+'</span><span class="o2 r">'+esc(x.a)+'</span></a>';}).join('')+'</section>':'');
+draw();
+
+/* ---------- aksi */
+$('fv').addEventListener('click',e=>{const b=e.currentTarget,on=NF.toggleL(m.lg);b.setAttribute('aria-pressed',on);toast(on?'Mengikuti '+m.lg+'. Semua pertandingannya masuk favorit':'Berhenti mengikuti '+m.lg);});
+$('hd').addEventListener('click',e=>{const b=e.target.closest('.md-follow');if(!b)return;const n=b.dataset.t,on=NF.toggleT(n);b.setAttribute('aria-pressed',on);b.innerHTML=on?CHK+'Mengikuti':PLUS+'Ikuti';toast(on?'Mengikuti '+n+'. Hanya pertandingan tim ini yang masuk favorit':'Berhenti mengikuti '+n);});
+$('shr').addEventListener('click',()=>toast('Tautan pertandingan disalin'));
+(function(){const RK='nobar-rem',id=String(MS[q]&&q>=0?q:0);let RM=[];try{RM=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+const paint=()=>document.querySelectorAll('[data-rem] span').forEach(x=>x.textContent=RM.indexOf(id)>-1?'Diingatkan':'Ingatkan saya');paint();
+document.querySelectorAll('[data-rem]').forEach(rem=>rem.addEventListener('click',()=>{if(!NobarAuth.on()){NobarAuth.ask('in');return;}const on=RM.indexOf(id)<0;if(on)RM.push(id);else RM.splice(RM.indexOf(id),1);try{localStorage.setItem(RK,JSON.stringify(RM))}catch(e){}paint();toast(on?'Kami ingatkan saat dimulai':'Pengingat dihapus');}));})();
+function toast(t){if(Date.now()-(window._tb||0)<400)return;const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>e.classList.remove('on'),2000);}
+
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

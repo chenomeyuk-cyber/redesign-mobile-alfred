@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Bantuan (prototipe)</title>
+<meta name="description" content="Bantuan dan pertanyaan umum NOBARID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Teks FAQ = contoh, isi belakangan. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg narrow">
+  <div class="pg-h"><div><h1>Bantuan</h1><p>Jawaban singkat untuk pertanyaan yang sering muncul.</p></div></div>
+  <div class="faq"><details><summary>Apakah nonton di NOBARID gratis?</summary><p>Ya. Tamu bisa nonton sebentar, lalu masuk dengan akun gratis untuk lanjut nonton.</p></details><details><summary>Kenapa siaran terputus atau buffering?</summary><p>Coba muat ulang halaman, pindah ke channel host lain, atau cek koneksi internet kamu.</p></details><details><summary>Bagaimana cara dapat koin?</summary><p>Koin didapat dari hadiah login harian, misi harian, dan nonton live. Tukar koin di halaman Events.</p></details><details><summary>Bagaimana cara melapor siaran bermasalah?</summary><p>Buka halaman nonton, lalu tekan tombol Lapor di bawah player.</p></details><details><summary>Aplikasi NOBARID ada di mana?</summary><p>Unduh lewat tombol Unduh aplikasi di bawah. Tautan toko aplikasi menyusul.</p></details></div>
+  <div class="guestbox" style="margin-top:40px"><div><b>Unduh aplikasi NOBARID</b><p>Nonton lebih nyaman dari HP. Tautan toko aplikasi menyusul.</p></div><span class="btn btn-ghost" aria-disabled="true">Segera hadir</span></div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/m.js"></script>
+</body>
+</html>

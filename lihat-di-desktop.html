@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOBARID | Prototipe mobile (pratinjau di desktop)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:240px 1fr;background:#0a0a0a;color:#eee;font:14px/1.5 Inter,system-ui,sans-serif}
+aside{padding:28px 22px;border-right:1px solid #222;overflow:auto;max-height:100vh}
+h1{font-size:17px;margin:0 0 4px}p{color:#8a8a8a;font-size:12.5px;margin:0 0 18px}
+nav{display:grid;gap:4px}button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;color:#bbb}button:hover{background:#1a1a1a}button[aria-current=true]{background:rgba(217,8,8,.18);color:#fff}
+main{display:grid;place-items:center;padding:24px}
+.ph{width:412px;height:min(892px,calc(100vh - 48px));border:10px solid #1c1c1c;border-radius:44px;overflow:hidden;background:#0F0F0F;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px #2e2e2e}
+iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){body{display:block}aside{display:none}main{padding:0}.ph{width:100vw;height:100vh;border:0;border-radius:0}}
+</style></head><body>
+<aside><h1>Prototipe mobile</h1><p>Pratinjau ukuran HP. Di HP asli, buka index.html langsung. Login palsu: tekan Masuk.</p><nav id="n"></nav></aside>
+<main><div class="ph"><iframe id="f" src="index.html" title="Prototipe mobile NOBARID"></iframe></div></main>
+<script>
+var P=[['Beranda','index.html'],['Beranda (versi lama)','index-lama.html'],['Jadwal','jadwal.html'],['Siaran','live.html'],['Nonton','nonton.html'],['Berita','berita.html'],['Events','event.html'],['Profil','profil.html'],['Pengaturan','pengaturan.html'],['Favorit','favorit.html'],['Cari','cari.html'],['Liga','liga.html?l=Premier%20League'],['Olahraga','olahraga.html?s=basket'],['Host','host.html'],['Masuk','login.html'],['Bantuan','bantuan.html']],n=document.getElementById('n'),f=document.getElementById('f');
+P.forEach(function(p,i){var b=document.createElement('button');b.textContent=p[0];b.onclick=function(){f.src=p[1];[].forEach.call(n.children,function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true')};if(!i)b.setAttribute('aria-current','true');n.appendChild(b)});
+</script></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Cari (prototipe)</title>
+<meta name="description" content="Cari pertandingan, host, dan liga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Hasil pencarian memakai data contoh jadwal hari ini. Pencarian populer = contoh. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg narrow" style="max-width:none">
+  <form class="sbox" id="sf" role="search" aria-label="Cari"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cari pertandingan, host, liga" aria-label="Cari pertandingan, host, liga" autocomplete="off"></form>
+  <div id="idle">
+    <section class="sec"><div class="sh"><h2>Pencarian populer</h2></div><div class="chips" id="pop"></div></section>
+    <section class="sec"><div class="sh"><h2>Host populer</h2></div><div class="hosts"><a class="host" href="host.html"><img src="assets/img/avatar-02.webp" alt=""><b>Om Bewok</b><span class="st"><i></i>Sedang live</span><span class="fl">18,4K pengikut</span></a><a class="host" href="host.html"><img src="assets/img/avatar-03.webp" alt=""><b>Bang Dara</b><span class="st"><i></i>Sedang live</span><span class="fl">128K pengikut</span></a><a class="host" href="host.html"><img src="assets/img/avatar-04.webp" alt=""><b>NOBAR ID</b><span class="st"><i></i>Sedang live</span><span class="fl">Siaran resmi</span></a></div></section>
+    <section class="sec"><div class="sh"><h2>Liga populer</h2></div><div class="ligas"><a class="lg-t" href="liga.html?l=Indonesian%20Super%20League"><img src="assets/img/liga-01.png" alt="">Indonesian Super League</a><a class="lg-t" href="liga.html?l=UEFA%20Champions%20League"><img src="assets/img/liga-02.png" alt="">UEFA Champions League</a><a class="lg-t" href="liga.html?l=English%20Premier%20League"><img src="assets/img/liga-04.png" alt="">English Premier League</a><a class="lg-t" href="liga.html?l=UEFA%20Europa%20League"><img src="assets/img/liga-05.png" alt="">UEFA Europa League</a><a class="lg-t" href="liga.html?l=Bundesliga"><img src="assets/img/liga-06.png" alt="">Bundesliga</a><a class="lg-t" href="liga.html?l=Spanish%20La%20Liga"><img src="assets/img/liga-07.png" alt="">Spanish La Liga</a><a class="lg-t" href="liga.html?l=Italian%20Serie%20A"><img src="assets/img/liga-08.png" alt="">Italian Serie A</a><a class="lg-t" href="liga.html?l=French%20Ligue%201"><img src="assets/img/liga-09.png" alt="">French Ligue 1</a></div></section>
+  </div>
+  <div id="res" hidden>
+    <div class="rtabs" role="tablist" aria-label="Jenis hasil"><button class="tab sm" role="tab" aria-selected="true" data-k="all" type="button">Semua</button><button class="tab sm" role="tab" aria-selected="false" data-k="m" type="button">Pertandingan</button><button class="tab sm" role="tab" aria-selected="false" data-k="h" type="button">Host</button><button class="tab sm" role="tab" aria-selected="false" data-k="l" type="button">Liga</button></div>
+    <section class="rgrp" id="gm"><h2>Pertandingan</h2><div class="hlist" id="lm"></div></section>
+    <section class="rgrp" id="gh"><h2>Host</h2><div class="hosts" id="lh"></div></section>
+    <section class="rgrp" id="gl"><h2>Liga</h2><div class="ligas" id="ll" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div></section>
+    <div class="empty-st" id="none" hidden><b>Tidak ada hasil</b><span>Coba kata kunci lain, misalnya nama tim, host, atau liga.</span></div>
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+const DATA=[{"d": 2, "sp": "soccer", "lg": "Atush Cup", "lgl": "assets/logo/00b5ea4b9c77a65820943695a0245932.png", "h": "Urumqi Saierweiduo FC", "a": "Hami FC", "hl": "assets/logo/3e403d89936c4aa66086db17c44c05eb.png", "al": "assets/logo/df51dada31f00135480910bb80985300.png", "t": "", "st": "live", "sc": "3-1", "mn": "87'", "v": "1,8K"}, {"d": 2, "sp": "soccer", "lg": "Armenian First League", "lgl": "assets/logo/57920ff59333c93f50109a187ab695a2.png", "h": "Araks Ararat", "a": "Sardarapat B", "hl": "assets/logo/e699ab861c04df1c7d462eadf89f0a1b.png", "al": "assets/logo/698ef71d38b1c38ff23fcabae9192470.png", "t": "", "st": "live", "sc": "0-2", "mn": "80'", "v": "1,2K"}, {"d": 2, "sp": "soccer", "lg": "Armenian First League", "lgl": "assets/logo/57920ff59333c93f50109a187ab695a2.png", "h": "Ararat Yerevan II", "a": "Bentonit Idzhevan", "hl": "assets/logo/5a8e3fe4bb97e3425c2b667c45dda35c.png", "al": "assets/logo/b177b48f951b473e9e18dda8d1515b59.png", "t": "", "st": "live", "sc": "2-2", "mn": "78'", "v": "980"}, {"d": 2, "sp": "soccer", "lg": "Paraguayan Reserve League", "lgl": "assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png", "h": "Deportivo Recoleta Reserves", "a": "Guarani Asuncion Reserves", "hl": "assets/logo/36deff9d0e6d069cc822ed760f4e09e4.png", "al": "assets/logo/5d78aa574773e6f9bc16b5fa4a1d8e0d.png", "t": "", "st": "live", "sc": "1-0", "mn": "77'", "v": "860"}, {"d": 2, "sp": "soccer", "lg": "Paraguayan Reserve League", "lgl": "assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png", "h": "Sportivo Ameliano Reserves", "a": "Sportivo Luqueno Reserves", "hl": "assets/logo/bea9ca5e1f24636c5bd5388e7e3e5c23.png", "al": "assets/logo/68d769a4c46bf807352c36c0d3a93be1.png", "t": "", "st": "live", "sc": "1-1", "mn": "77'", "v": "740"}, {"d": 2, "sp": "soccer", "lg": "Armenian Premier League", "lgl": "assets/logo/dc8217bf1c8219d1265fe704f1dd460b.png", "h": "FK Van Charentsavan", "a": "Ararat-Armenia FC", "hl": "assets/logo/f233f6fd187259b5017a1cac48ddc1e6.png", "al": "assets/logo/445b142144eafa15449f92563fd1b978.png", "t": "", "st": "live", "sc": "0-0", "mn": "HT", "v": "620"}, {"d": 2, "sp": "soccer", "lg": "Kenyan Premier League", "lgl": "assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png", "h": "Bandari", "a": "Muranga", "hl": "assets/logo/a165d8c3da9a195bfc01fd1c41e91a02.png", "al": "assets/logo/c3793c33377be4d92d492e2d7813762b.png", "t": "", "st": "live", "sc": "0-1", "mn": "HT", "v": "540"}, {"d": 2, "sp": "soccer", "lg": "Kenyan Premier League", "lgl": "assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png", "h": "Mathare United", "a": "Kakamega Homeboyz", "hl": "assets/logo/bbce7c80d69f3823e51d6c4d23516ce0.png", "al": "assets/logo/7a4d34e6c812c6a844f5166b8ce6602b.png", "t": "", "st": "live", "sc": "0-0", "mn": "HT", "v": "480"}, {"d": 2, "sp": "soccer", "lg": "Moldovan Liga 1", "lgl": "assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png", "h": "CF Univer Comrat", "a": "Vulturii Cutezatori", "hl": "assets/logo/aa79cec1b99ea249d859a620f8049005.png", "al": "assets/logo/1dd69add5feec8e9275350cd8c8b9517.png", "t": "", "st": "live", "sc": "0-1", "mn": "HT", "v": "410"}, {"d": 2, "sp": "soccer", "lg": "Moldovan Liga 1", "lgl": "assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png", "h": "Iskra Stal Ribnita", "a": "CF Sparta Selemet", "hl": "assets/logo/774290bc5ff07f9019dba2a8ba43ecf4.png", "al": "assets/logo/e3278a23ff19e7851381eefe8f9b784b.png", "t": "", "st": "live", "sc": "0-0", "mn": "HT", "v": "350"}, {"d": 2, "sp": "soccer", "lg": "Indonesian Super League", "lgl": "assets/img/liga-01.png", "h": "Dewa United FC", "a": "Persita Tangerang", "hl": "assets/logo/76db1148a0e8a7c8e98ab05814cab691.png", "al": "assets/logo/da85ffb03146e72ce9928729dcabda51.png", "t": "19:00", "st": "live", "sc": "1-1", "mn": "63'", "v": "12K"}, {"d": 2, "sp": "soccer", "lg": "Bundesliga", "lgl": "assets/img/liga-06.png", "h": "FC Bayern Munich", "a": "FC Köln", "hl": "assets/logo/d7d1832604de46559909b010b33e60ab.png", "al": "assets/logo/8820980d12a844e7a76ceac3b6e67730.png", "t": "21:30", "st": "up", "sc": "", "mn": "", "v": ""}, {"d": 2, "sp": "soccer", "lg": "English Premier League", "lgl": "assets/img/liga-04.png", "h": "Arsenal", "a": "Chelsea", "hl": "assets/logo/10ea668ae8bd495eba6759f5cbf51898.png", "al": "assets/logo/e498984443da45129524c96731153e82.png", "t": "23:00", "st": "up", "sc": "", "mn": "", "v": ""}, {"d": 2, "sp": "esport", "lg": "MPL Indonesia", "lgl": "", "h": "RRQ Hoshi", "a": "EVOS Legends", "hl": "", "al": "", "t": "19:00", "st": "live", "sc": "1-0", "mn": "Game 2", "v": "5,4K"}, {"d": 2, "sp": "esport", "lg": "MPL Indonesia", "lgl": "", "h": "ONIC Esports", "a": "Alter Ego", "hl": "", "al": "", "t": "21:00", "st": "up", "sc": "", "mn": "", "v": ""}, {"d": 2, "sp": "badminton", "lg": "Indonesia Masters", "lgl": "", "h": "Jonatan Christie", "a": "Shi Yu Qi", "hl": "", "al": "", "t": "18:30", "st": "live", "sc": "1-0", "mn": "Gim 2", "v": "3,2K"}, {"d": 2, "sp": "badminton", "lg": "Indonesia Masters", "lgl": "", "h": "Fajar Alfian", "a": "Kim Won Ho", "hl": "", "al": "", "t": "19:30", "st": "up", "sc": "", "mn": "", "v": ""}, {"d": 2, "sp": "volley", "lg": "Proliga", "lgl": "", "h": "Jakarta Pertamina Enduro", "a": "Jakarta Bhayangkara Presisi", "hl": "", "al": "", "t": "19:00", "st": "live", "sc": "2-1", "mn": "Set 4", "v": "2,1K"}, {"d": 2, "sp": "volley", "lg": "Proliga", "lgl": "", "h": "Bandung bjb Tandamata", "a": "Jakarta Popsivo Polwan", "hl": "", "al": "", "t": "21:00", "st": "up", "sc": "", "mn": "", "v": ""}, {"d": 2, "sp": "soccer", "lg": "Indonesian Super League", "lgl": "assets/img/liga-01.png", "h": "Persija Jakarta", "a": "PSM Makassar", "hl": "", "al": "", "t": "15:30", "st": "end", "sc": "2-0", "mn": "", "v": "9,4K"}, {"d": 2, "sp": "soccer", "lg": "English Premier League", "lgl": "assets/img/liga-04.png", "h": "Manchester City", "a": "Newcastle United", "hl": "assets/logo/ec2c30faf28746e7b60788b56ae1b6e3.png", "al": "assets/logo/7d4b8f9a64624fa5bc64080b6f137780.png", "t": "18:45", "st": "end", "sc": "3-1", "mn": "", "v": "6,2K"}, {"d": 2, "sp": "soccer", "lg": "UEFA Champions League", "lgl": "assets/img/liga-02.png", "h": "AC Milan", "a": "Paris Saint Germain", "hl": "assets/logo/643ef4101b017dc1495dbd9e9d5cce28.png", "al": "assets/logo/52b1faac01114db59798b5191df5c925.png", "t": "03:00", "st": "end", "sc": "0-2", "mn": "", "v": "14K"}],HOSTS=[["Om Bewok", "avatar-02.webp", "18,4K pengikut", "Sedang live"], ["Bang Dara", "avatar-03.webp", "128K pengikut", "Sedang live"], ["NOBAR ID", "avatar-04.webp", "Siaran resmi", "Sedang live"]],LIGAS=[["Indonesian Super League", "liga-01.png"], ["UEFA Champions League", "liga-02.png"], ["English Premier League", "liga-04.png"], ["UEFA Europa League", "liga-05.png"], ["Bundesliga", "liga-06.png"], ["Spanish La Liga", "liga-07.png"], ["Italian Serie A", "liga-08.png"], ["French Ligue 1", "liga-09.png"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('pop').innerHTML=['Dewa United','Persita','Persija','Champions League','Om Bewok','Mobile Legends','Bulutangkis'].map(t=>'<button type="button" class="chip" data-q="'+t+'">'+t+'</button>').join('');
+let kind='all';
+function run(){
+  const q=$('q').value.trim().toLowerCase();
+  $('idle').hidden=!!q;$('res').hidden=!q;if(!q)return;
+  const m=DATA.filter(x=>(x.h+' '+x.a+' '+x.lg).toLowerCase().includes(q)).slice(0,12);
+  const h=HOSTS.filter(x=>x[0].toLowerCase().includes(q));
+  const l=LIGAS.filter(x=>x[0].toLowerCase().includes(q));
+  $('lm').innerHTML=m.map(x=>'<a class="rm" href="jadwal-detail.html"><span><b>'+esc(x.h)+' vs '+esc(x.a)+'</b><small>'+esc(x.lg)+' &middot; '+SPN_[x.sp]+'</small></span>'+(x.st==='live'?'<span class="bd bd-live"><i></i>Live</span>':x.st==='up'?'<span class="bd bd-time num">'+x.t+'</span>':'<span class="pill">Selesai</span>')+'</a>').join('');
+  $('lh').innerHTML=h.map(x=>'<a class="host" href="host.html"><img src="assets/img/'+x[1]+'" alt=""><b>'+x[0]+'</b><span class="st"><i></i>'+x[3]+'</span><span class="fl">'+x[2]+'</span></a>').join('');
+  $('ll').innerHTML=l.map(x=>'<a class="lg-t" href="liga.html?l='+encodeURIComponent(x[0])+'"><img src="assets/img/'+x[1]+'" alt="">'+x[0]+'</a>').join('');
+  const s={m:m.length,h:h.length,l:l.length};
+  $('gm').hidden=!s.m||(kind!=='all'&&kind!=='m');$('gh').hidden=!s.h||(kind!=='all'&&kind!=='h');$('gl').hidden=!s.l||(kind!=='all'&&kind!=='l');
+  $('none').hidden=(kind==='all'?s.m+s.h+s.l:s[kind])>0;
+}
+const SPN_={soccer:'Sepak bola',esport:'E-Sport',badminton:'Bulutangkis',volley:'Voli'};
+$('q').addEventListener('input',run);$('sf').addEventListener('submit',e=>e.preventDefault());
+$('pop').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;$('q').value=b.dataset.q;run();$('q').focus();});
+document.querySelectorAll('.rtabs .tab').forEach(t=>t.addEventListener('click',()=>{kind=t.dataset.k;document.querySelectorAll('.rtabs .tab').forEach(x=>x.setAttribute('aria-selected',x===t));run();}));
+const p=new URLSearchParams(location.search).get('q');if(p){$('q').value=p;}run();$('q').focus();
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

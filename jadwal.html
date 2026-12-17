@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Jadwal (prototipe)</title>
+<meta name="description" content="Jadwal dan skor langsung pertandingan NOBARID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- DATA ASLI: 10 pertandingan sepak bola live (skor, logo, statistik 7 laga). CONTOH/ASUMSI: jadwal lain, menit, penonton, kejadian, statistik laga lain. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html" aria-current="page">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg">
+  <div class="pg-h"><div><h1>Jadwal</h1><p class="sum" id="sum"></p></div></div>
+  <div class="days" id="days" role="tablist" aria-label="Pilih hari"><button type="button" role="tab" class="day" data-d="0" aria-selected="false"><small>Sen</small><b class="num">14</b></button><button type="button" role="tab" class="day" data-d="1" aria-selected="false"><small>Sel</small><b class="num">15</b></button><button type="button" role="tab" class="day today" data-d="2" aria-selected="true"><small>Rab</small><b class="num">16</b><em>Hari ini</em></button><button type="button" role="tab" class="day" data-d="3" aria-selected="false"><small>Kam</small><b class="num">17</b></button><button type="button" role="tab" class="day" data-d="4" aria-selected="false"><small>Jum</small><b class="num">18</b></button><button type="button" role="tab" class="day" data-d="5" aria-selected="false"><small>Sab</small><b class="num">19</b></button><button type="button" role="tab" class="day" data-d="6" aria-selected="false"><small>Min</small><b class="num">20</b></button></div>
+  <div class="flt">
+    <div class="spin" id="fsp" role="group" aria-label="Olahraga"></div>
+    <div class="seg" id="fst" role="group" aria-label="Status">
+      <button type="button" data-s="all" aria-pressed="true">Semua</button><button type="button" data-s="live" aria-pressed="false">Live<em></em></button><button type="button" data-s="up" aria-pressed="false">Akan datang</button><button type="button" data-s="end" aria-pressed="false">Selesai</button>
+    </div>
+    <div class="selrow"><div class="lgc" id="lgc"><button type="button" class="lgb" id="lgb" aria-haspopup="listbox" aria-expanded="false"><span id="lgbt">Semua liga</span><svg class="ico"><use href="#i-chev"/></svg></button><div class="lgp" id="lgp" hidden><label class="lgs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="lgq" type="search" placeholder="Cari liga atau negara" autocomplete="off" aria-label="Cari liga atau negara"></label><div class="lgl" id="lgl" role="listbox" aria-label="Liga"></div></div></div>
+    <button type="button" class="favb" data-s="fav" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Favorit<em></em></button></div>
+    <a class="mgf" href="favorit.html">Kelola favorit</a>
+  </div>
+  <div class="lgrid"><div id="list" class="mlist" aria-live="polite"></div><aside class="mpanel" id="mp" aria-label="Ringkasan pertandingan" hidden></aside></div>
+</main>
+<script src="assets/matches.js"></script>
+<script src="assets/match-lib.js"></script>
+
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id), esc=NB.esc, MS=NB.matches;
+const SPN={soccer:'Sepak bola',esport:'E-Sport',badminton:'Bulutangkis',volley:'Voli'}, SPI={soccer:'soccer',esport:'esport',badminton:'badminton',volley:'volleyball'};
+const DAYN=['Senin, 14 Des 2026','Selasa, 15 Des 2026','Rabu, 16 Des 2026','Kamis, 17 Des 2026','Jumat, 18 Des 2026','Sabtu, 19 Des 2026','Minggu, 20 Des 2026'];
+const ST={live:0,up:1,end:2};
+const RK='nobar-rem';let RM=[];try{RM=JSON.parse(localStorage.getItem(RK)||'[]')}catch(e){}
+function remSave(){try{localStorage.setItem(RK,JSON.stringify(RM))}catch(e){}}
+function applyRem(){document.querySelectorAll('.rem').forEach(b=>{const id=String((b.closest('[data-id]')||{dataset:{id:sel}}).dataset.id),on=RM.indexOf(id)>-1;b.setAttribute('aria-pressed',on);const s=b.querySelector('span');if(s)s.textContent=on?'Diingatkan':'Ingatkan';});document.querySelectorAll('[data-rem]').forEach(b=>{b.textContent=RM.indexOf(String(sel))>-1?'Diingatkan':'Ingatkan saya';});}
+let day=2,sp='all',stt='all',lg='',sel=null,ptab='ev',sim=false,fl={};
+const closed=new Set();
+const wide=()=>matchMedia('(min-width:1100px)').matches;
+const SPL=[['all','Semua',''],['soccer','Sepak bola','soccer'],['esport','E-Sport','esport'],['badminton','Bulutangkis','badminton'],['volley','Voli','volleyball']];
+$('fsp').innerHTML=SPL.map(s=>'<button type="button" class="chip'+(s[0]==='all'?' on':'')+'" data-s="'+s[0]+'">'+(s[2]?'<img src="assets/sports/'+s[2]+'.svg" alt="">':'')+s[1]+'</button>').join('');
+const SS='<svg viewBox="0 0 24 24" width="11" height="11"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8Z" fill="currentColor"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" width="17" height="17"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function team(m,side){const n=side==='h'?m.h:m.a,l=side==='h'?m.hl:m.al;
+  const d=NB.detail(m),c=d.stats&&d.stats['Red card']?d.stats['Red card'][side==='h'?0:1]:0;
+  const im=l?'<img src="'+l+'" alt="">':'';const tf=NF.hasT(n)?'<i class="tfi" title="Tim favorit">'+SS+'</i>':'';const rc=c?'<i class="rcd" title="Kartu merah"></i>':'';
+  return '<span class="tm '+side+'">'+(side==='h'?rc+tf+'<b>'+esc(n)+'</b>'+im:im+'<b>'+esc(n)+'</b>'+tf+rc)+'</span>';}
+function row(m){
+  const d=NB.detail(m),s=NB.score(m),f=fl[m.id]?' fl':'';
+  const c1=m.st==='live'?NB.mm(m):m.st==='up'?'<span class="tt num">'+m.t+'</span>':'<span class="tt end">FT</span>';
+  const hts=d.ht&&m.st!=='up'?'<small class="hts num">HT '+d.ht+'</small>':'';
+  const mid=m.st==='up'?'<span class="vs">vs</span>':'<span class="scw"><span class="scr num'+f+'"><b>'+s[0]+'</b><i>-</i><b>'+s[1]+'</b></span>'+hts+'</span>';
+  const ht='';
+  const c3=m.st==='live'?ht+'<span class="vc num"><i></i>'+m.v+'</span><a class="btn btn-red sm" href="nonton.html"><svg class="ico"><use href="#i-play"/></svg>Tonton</a>'
+    :m.st==='up'?'<button class="btn btn-ghost sm rem" type="button" aria-pressed="false"><svg class="ico"><use href="#i-bell"/></svg><span>Ingatkan</span></button><a class="btn btn-ghost sm" href="nonton.html">Lihat room</a>'
+    :ht+'<span class="vc num">'+m.v+' ditonton</span><a class="btn btn-ghost sm" href="nonton.html">Ulang</a>';
+  const fv=NF.why(m.lg,[m.h,m.a]);
+  return '<div class="mr'+(m.sp==='soccer'?'':' tx')+(m.st==='live'?' lv':'')+(sel===m.id?' sel':'')+'" tabindex="0" data-id="'+m.id+'"><span class="fi'+(fv?' on':'')+'" title="'+NF.whyText(fv)+'">'+STAR+'</span><span class="c1">'+c1+'</span><span class="c2">'+team(m,'h')+mid+team(m,'a')+'</span><span class="c3">'+c3+'</span><a class="mdl" href="jadwal-detail.html?m='+m.id+'" aria-label="Detail pertandingan"><svg class="ico"><use href="#i-arrow"/></svg></a>'+mx(m,s,fv)+'</div>';
+}
+/* kartu ringkas gaya aplikasi (hanya tampil di HP) */
+const TVI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const BLI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const RPI='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+function mx(m,s,fv){
+  const live=m.st==='live',up=m.st==='up',end=m.st==='end';
+  const tm=live?(m.mn==='HT'?'<b class="mxn num">HT</b>':'<b class="mxn num">'+esc(m.mn)+'</b><small>LIVE</small>'):up?'<b class="mxn nl num">'+m.t+'</b><small>WIB</small>':'<b class="mxn nl">FT</b>';
+  const ini=n=>String(n).replace(/[^A-Za-z ]/g,'').split(/ +/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const crest=(l,n)=>l?'<img src="'+l+'" alt="">':'<span class="ph0" aria-hidden="true">'+ini(n)+'</span>';
+  const sc=up?'':'<span class="mxs num"><b'+(end&&s[0]<s[1]?' class="lo"':'')+'>'+s[0]+'</b><b'+(end&&s[1]<s[0]?' class="lo"':'')+'>'+s[1]+'</b></span>';
+  const act=live?'<a class="mxa tv" href="nonton.html" aria-label="Tonton">'+TVI+'</a>':up?'<button class="mxa rem" type="button" aria-pressed="false" aria-label="Ingatkan saya">'+BLI+'<span class="vh">Ingatkan</span></button>':'<a class="mxa rp" href="nonton.html" aria-label="Tonton siaran ulang">'+RPI+'</a>';
+  return '<div class="mx"><span class="mxt">'+tm+'</span><span class="mxm"><span>'+crest(m.hl,m.h)+'<b>'+esc(m.h)+'</b>'+(NF.hasT(m.h)?'<i class="tfi">'+SS+'</i>':'')+'</span><span>'+crest(m.al,m.a)+'<b>'+esc(m.a)+'</b>'+(NF.hasT(m.a)?'<i class="tfi">'+SS+'</i>':'')+'</span></span>'+(sc||'<span></span>')+act+'<span class="fi'+(fv?' on':'')+'" title="'+NF.whyText(fv)+'">'+STAR+'</span></div>';
+}
+function dayList(){return MS.filter(m=>m.d===day);}
+function render(){
+  const all=dayList(),pool=all.filter(m=>sp==='all'||m.sp===sp);
+  const cnt={live:pool.filter(m=>m.st==='live').length,up:pool.filter(m=>m.st==='up').length,end:pool.filter(m=>m.st==='end').length,fav:pool.filter(NF.isFav).length};
+  $('sum').innerHTML='<b class="num">'+cnt.live+'</b> live <i>·</i> <b class="num">'+cnt.up+'</b> akan datang <i>·</i> <b class="num">'+cnt.end+'</b> selesai';
+  document.querySelectorAll('.flt [data-s]').forEach(b=>{const k=b.dataset.s;const n=b.querySelector('em');if(n)n.textContent=k==='live'?cnt.live:k==='fav'?cnt.fav:'';});
+  const f=pool.filter(m=>(stt==='all'||(stt==='fav'?NF.isFav(m):m.st===stt))&&(!lg||m.lg===lg));
+  const lgs=[...new Set(pool.map(m=>m.lg))];if(lg&&!lgs.includes(lg))lg='';
+  LGS=lgs;lgPaint();
+  if(!f.length){$('list').innerHTML=stt==='fav'?(NF.count()?'<div class="empty-st"><b>Belum ada pertandingan favoritmu</b><span>Liga atau tim yang kamu ikuti belum main di hari ini. Coba pilih hari lain.</span><a class="btn btn-ghost sm" href="favorit.html">Kelola favorit</a></div>':'<div class="empty-st"><b>Belum ada favorit</b><span>Ikuti liga atau tim. Semua pertandingan liga itu, atau pertandingan tim itu saja, akan muncul di sini dan lebih dulu di Beranda.</span><a class="btn btn-red sm" href="favorit.html">Pilih favorit</a></div>'):'<div class="empty-st"><b>Tidak ada pertandingan</b><span>'+(all.length?'Coba ganti filter status atau liga.':'Belum ada jadwal untuk hari ini. Coba pilih hari lain.')+'</span></div>';panel(null);return;}
+  if(!sel||!f.some(m=>m.id===sel)){const p=f.find(m=>m.st==='live')||f[0];sel=wide()?p.id:null;}
+  const g={};f.forEach(m=>{(g[m.lg]=g[m.lg]||{m:[],sp:m.sp,l:m.lgl}).m.push(m);});
+  const keys=Object.keys(g).sort((a,b)=>(g[b].m.some(NF.isFav)-g[a].m.some(NF.isFav))||Math.min(...g[a].m.map(x=>ST[x.st]))-Math.min(...g[b].m.map(x=>ST[x.st])));
+  $('list').innerHTML=keys.map(k=>{const o=g[k];o.m.sort((a,b)=>(NF.isFav(b)-NF.isFav(a))||ST[a.st]-ST[b.st]||a.t.localeCompare(b.t));
+    const ico=o.l?'<img src="'+o.l+'" alt="">':'<img class="sp" src="assets/sports/'+SPI[o.sp]+'.svg" alt="">';
+    const nl=o.m.filter(x=>x.st==='live').length,cl=closed.has(k);
+    return '<section class="grp'+(cl?' cl':'')+'"><h2><button type="button" class="gh" data-g="'+esc(k)+'" aria-expanded="'+!cl+'">'+ico+'<span>'+esc(k)+'</span><small>'+SPN[o.sp]+'</small>'+(nl?'<em class="cnt num"><i></i><b>'+nl+'</b> live</em>':'')+'<svg class="ico chv"><use href="#i-chev"/></svg></button><button type="button" class="lgf" data-lg="'+esc(k)+'" aria-pressed="'+NF.hasL(k)+'" aria-label="'+(NF.hasL(k)?'Berhenti ikuti ':'Ikuti ')+esc(k)+'" title="'+(NF.hasL(k)?'Mengikuti liga':'Ikuti liga')+'">'+STAR+'</button></h2><div class="gb">'+o.m.map(row).join('')+'</div></section>';}).join('');
+  panel(MS[sel]);
+}
+function panel(m){
+  const el=$('mp');if(!el)return;
+  if(!m||!wide()){el.innerHTML='';el.hidden=true;return;}el.hidden=false;
+  const s=NB.score(m),d=NB.detail(m),fv=NF.hasL(m.lg);
+  const lgi=m.lgl?'<img src="'+m.lgl+'" alt="">':'<img class="sp" src="assets/sports/'+SPI[m.sp]+'.svg" alt="">';
+  const stat=m.st==='live'?NB.mm(m):m.st==='up'?'<span class="tt num">'+m.t+' WIB</span>':'<span class="tt end">Selesai</span>';
+  const tl=(n,l)=>'<span class="pt2">'+(l?'<img src="'+l+'" alt="">':'<span class="ph0"></span>')+'<b>'+esc(n)+'</b></span>';
+  const mid=m.st==='up'?'<span class="vs big">vs</span>':'<span class="scr big num'+(fl[m.id]?' fl':'')+'"><b>'+s[0]+'</b><i>-</i><b>'+s[1]+'</b></span>';
+  let body;
+  if(m.sp==='soccer'){body='<div class="mp-tabs" role="tablist"><button class="tab sm" role="tab" aria-selected="'+(ptab==='ev')+'" data-p="ev" type="button">Kejadian</button><button class="tab sm" role="tab" aria-selected="'+(ptab==='st')+'" data-p="st" type="button">Statistik</button></div><div class="mp-b">'+(ptab==='ev'?NB.events(m):NB.stats(m,'full',6))+'</div>';}
+  else if(d.sets){body='<div class="mp-b"><div class="sets">'+d.sets.map(r=>'<div class="sr2'+(r.live?' lv':'')+'"><span>'+r.l+'</span>'+(r.h!=null?'<b class="num">'+r.h+' - '+r.a+'</b>':'<b>'+esc(r.r)+'</b>')+'</div>').join('')+'</div></div>';}
+  else body='<div class="mp-b"><p class="empty ev0">Pertandingan belum dimulai.</p></div>';
+  el.innerHTML='<div class="mp-h">'+lgi+'<span>'+esc(m.lg)+'</span><button class="lgf" type="button" data-lg="'+esc(m.lg)+'" aria-pressed="'+fv+'" aria-label="Ikuti liga" title="'+(fv?'Mengikuti liga':'Ikuti liga')+'">'+STAR+'</button></div>'
+   +'<div class="mp-s">'+tl(m.h,m.hl)+'<div class="mp-m">'+mid+stat+'</div>'+tl(m.a,m.al)+'</div>'
+   +'<div class="mp-a">'+(m.st==='live'?'<a class="btn btn-red" href="nonton.html"><svg class="ico"><use href="#i-play"/></svg>Tonton live</a>':m.st==='end'?'<a class="btn btn-red" href="nonton.html">Siaran ulang</a>':'<button class="btn btn-ghost" type="button" data-rem>Ingatkan saya</button>')+'<a class="btn btn-ghost" href="jadwal-detail.html?m='+m.id+'">Detail lengkap</a></div>'+body;
+}
+function pick(id,go){sel=id;if(!wide()||go){location.href='jadwal-detail.html?m='+id;return;}document.querySelectorAll('.mr.sel').forEach(x=>x.classList.remove('sel'));const r=document.querySelector('.mr[data-id="'+id+'"]');if(r)r.classList.add('sel');panel(MS[id]);}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;day=+b.dataset.d;sel=null;document.querySelectorAll('.day').forEach(x=>x.setAttribute('aria-selected',x===b));render();});
+$('fsp').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sp=b.dataset.s;document.querySelectorAll('#fsp .chip').forEach(c=>c.classList.toggle('on',c===b));render();});
+document.querySelector('.flt').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;stt=b.dataset.s;document.querySelectorAll('.flt button[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.gh');if(g){const k=g.dataset.g;closed.has(k)?closed.delete(k):closed.add(k);render();return;}
+  const lf=e.target.closest('.lgf');if(lf){e.stopPropagation();NF.toggleL(lf.dataset.lg);render();return;}
+  const r=e.target.closest('.rem');if(r){if(!NobarAuth.on()){NobarAuth.ask('in');return;}const id=String((r.closest('[data-id]')||{dataset:{id:sel}}).dataset.id),on=RM.indexOf(id)<0;if(on)RM.push(id);else RM.splice(RM.indexOf(id),1);remSave();applyRem();return;}
+  if(e.target.closest('[data-rem]')){if(!NobarAuth.on()){NobarAuth.ask('in');return;}const id=String(sel),on=RM.indexOf(id)<0;if(on)RM.push(id);else RM.splice(RM.indexOf(id),1);remSave();applyRem();return;}
+  const pt=e.target.closest('[data-p]');if(pt){ptab=pt.dataset.p;panel(MS[sel]);return;}
+  if(e.target.closest('a,button'))return;
+  const mr=e.target.closest('.mr');if(mr)pick(+mr.dataset.id);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('mr'))pick(+e.target.dataset.id);});
+addEventListener('resize',()=>{sel=sel;render();});
+
+/* ---- filter liga: bisa dicari lewat nama liga atau negara (CONTOH: peta negara sederhana) ---- */
+let LGS=[];
+const CTRY=[['armenian','armenia'],['indonesian','indonesia'],['kenyan','kenya'],['moldovan','moldova'],['english','inggris england'],['spanish','spanyol spain'],['italian','italia italy'],['french','prancis france'],['german','jerman germany'],['bundesliga','jerman germany'],['netherlands','belanda'],['eredivisie','belanda netherlands'],['uefa','eropa europe'],['champions league','eropa europe'],['south korea','korea selatan'],['korean','korea selatan south korea'],['kbl','korea selatan south korea'],['japan','jepang'],['china','tiongkok cina'],['chinese','tiongkok cina china'],['atush','tiongkok china'],['nba','amerika serikat usa'],['euroleague','eropa europe'],['proliga','indonesia'],['mpl','indonesia'],['asia','asia'],['brazil','brasil'],['argentin','argentina'],['portugal','portugal'],['turk','turki'],['saudi','arab saudi'],['malaysia','malaysia'],['thai','thailand'],['vietnam','vietnam'],['india','india'],['nepal','nepal']];
+const lgKey=n=>{const l=n.toLowerCase();return l+' '+CTRY.filter(c=>l.indexOf(c[0])>-1).map(c=>c[1]).join(' ');};
+function lgPaint(){
+  const q=($('lgq').value||'').trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+  const arr=LGS.filter(n=>!words.length||words.every(w=>lgKey(n).indexOf(w)>-1));
+  $('lgbt').textContent=lg||'Semua liga';$('lgb').classList.toggle('on',!!lg);
+  $('lgl').innerHTML=(words.length?'':'<button type="button" role="option" class="lgo'+(!lg?' on':'')+'" data-v="" aria-selected="'+(!lg)+'">Semua liga<em>'+LGS.length+'</em></button>')+(arr.length?arr.map(n=>'<button type="button" role="option" class="lgo'+(n===lg?' on':'')+'" data-v="'+esc(n)+'" aria-selected="'+(n===lg)+'">'+esc(n)+'</button>').join(''):'<p class="lge">Tidak ada liga atau negara "'+esc($('lgq').value.trim())+'" di hari ini.</p>');
+}
+function lgOpen(o){$('lgp').hidden=!o;$('lgb').setAttribute('aria-expanded',o);if(o){$('lgq').value='';lgPaint();setTimeout(()=>$('lgq').focus(),30);}}
+$('lgb').addEventListener('click',()=>lgOpen($('lgp').hidden));
+$('lgq').addEventListener('input',lgPaint);
+$('lgl').addEventListener('click',e=>{const o=e.target.closest('.lgo');if(!o)return;lg=o.dataset.v;lgOpen(false);render();});
+document.addEventListener('click',e=>{if(!$('lgp').hidden&&!e.target.closest('#lgc'))lgOpen(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lgp').hidden){lgOpen(false);$('lgb').focus();}});
+render();
+applyRem();[$('list'),$('mp')].forEach(t=>t&&new MutationObserver(()=>{clearTimeout(window._ar);window._ar=setTimeout(applyRem,0)}).observe(t,{childList:true}));
+
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Nonton (prototipe)</title>
+<meta name="description" content="Tonton siaran langsung di NOBARID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/m.css">
+<!-- Player = gambar siaran sebagai pengganti (nanti <video> HLS). Chat, pengikut, suka, penonton = CONTOH/ASUMSI. Semua kartu menuju halaman ini (prototipe). -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-8-4.9-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.1 12 20 12 20Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html" aria-current="page">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap pg nt">
+  <div class="ngrid">
+    <div class="nmain">
+      <div class="vp" id="vp">
+        <img src="assets/img/stream-02.webp" alt="" width="640" height="360">
+        <div class="pl-top"><span class="live"><i></i>Live</span><span class="vwr num">12K menonton</span></div>
+        <button class="play" type="button" aria-label="Putar"><svg><use href="#i-play"/></svg></button>
+        <div class="gate" id="gate"><svg class="ico lock"><use href="#i-lock"/></svg><b>Masuk untuk lanjut nonton gratis</b><span>Tamu bisa nonton 30 detik pertama.</span><a class="btn btn-red" href="login.html?next=nonton.html" data-login>Masuk</a></div>
+      </div>
+      <div class="nt-i">
+        <div class="lead-meta">Indonesian Super League &nbsp;·&nbsp; Sepak bola</div>
+        <h1>Dewa United FC<em>vs</em>Persita Tangerang</h1>
+        <div class="hostbar">
+          <img src="assets/img/avatar-03.webp" alt="" width="44" height="44">
+          <div class="hb-n"><b>Bang Dara</b><small class="num">128K pengikut</small></div>
+          <button class="btn btn-ghost" id="fol" type="button" aria-pressed="false">Ikuti</button>
+          <div class="hb-a"><button class="act" id="lk" type="button" aria-pressed="false"><svg class="ico"><use href="#i-heart"/></svg><span class="num">2,4K</span></button><button class="act" type="button"><svg class="ico"><use href="#i-share"/></svg>Bagikan</button><button class="act" type="button"><svg class="ico"><use href="#i-flag"/></svg>Lapor</button></div>
+        </div>
+      </div>
+      <section class="blk nb" aria-labelledby="sl"><div class="sh"><h2 id="sl">Siaran langsung lainnya</h2><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a></div></div>
+        <div class="rail"><a class="card is-live" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-01.webp" alt=""><span class="bd bd-live"><i></i>Live</span><span class="vw num">4K</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Dewa United FC vs Persita Tangerang</h3><p><b>Om Bewok</b> · Indonesian Super League</p></div></div></a>
+<a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/cricket.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Kriket</span></div><div class="tb"><em>ACC Men's Asia Cup Rising Stars</em><b>India A</b><i>vs</i><b>Nepal</b></div><span class="vw num">8K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>India A vs Nepal</h3><p><b>NOBAR ID</b> · ACC Rising Stars</p></div></div></a>
+<a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/esport.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">E-Sport</span></div><div class="tb"><em>Dota 2 European Pro League</em><b>Inner Circle x Insanity</b><i>vs</i><b>Team Allied</b></div><span class="vw num">7K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Inner Circle x Insanity vs Team Allied</h3><p><b>NOBAR ID</b> · Dota 2 European Pro League</p></div></div></a></div></section>
+    </div>
+    <aside class="nside">
+      <div class="chatbox">
+        <div class="ctabs" role="tablist" aria-label="Panel samping">
+          <button class="tab sm" role="tab" aria-selected="true" aria-controls="c1" id="ct1" type="button">Live chat</button>
+          <button class="tab sm" role="tab" aria-selected="false" aria-controls="c2" id="ct2" type="button">Statistik</button>
+          <button class="tab sm" role="tab" aria-selected="false" aria-controls="c3" id="ct3" type="button">Mini game</button>
+        </div>
+        <div class="cpan" id="c1" role="tabpanel" aria-labelledby="ct1">
+          <div class="cph"><span class="cpl"><i></i><span class="num">1,2K</span> sedang chat</span></div><div class="msg pin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-3 1-3 3 1 4-2 2-3-5-5 5-1-1 5-5-5-3 2-2 4 1 3-3Z"/></svg><div><b>Moderator</b><span>Jaga chat tetap sopan. Dilarang spam dan promosi.</span></div></div><div class="msgs" id="msgs"><div class="msg"><i class="mav" style="--h:13">R</i><div class="mb"><b style="--h:13">Rizky_FC</b><span>gas Dewa, jangan kendor</span></div></div><div class="msg mh"><i class="mav" style="--h:208">B</i><div class="mb"><b style="--h:208">Bang Dara</b><em class="rl">Host</em><span>tenang bro, babak kedua kita bales</span></div></div><div class="msg"><i class="mav" style="--h:222">B</i><div class="mb"><b style="--h:222">bangjoe</b><span>komentatornya enak banget</span></div></div><div class="msg"><i class="mav" style="--h:11">S</i><div class="mb"><b style="--h:11">Sinta88</b><span>persita lagi bagus mainnya</span></div></div><div class="msg"><i class="mav" style="--h:261">D</i><div class="mb"><b style="--h:261">doniarsy</b><span>ada yang tau skor di liga lain?</span></div></div><div class="msg"><i class="mav" style="--h:257">M</i><div class="mb"><b style="--h:257">mantap_id</b><span>kualitas streamnya lancar kok</span></div></div><div class="msg"><i class="mav" style="--h:0">F</i><div class="mb"><b style="--h:0">Fajar_ID</b><span>ayo lah satu gol lagi</span></div></div><div class="msg"><i class="mav" style="--h:267">N</i><div class="mb"><b style="--h:267">niko.p</b><span>om bewok gaskeun</span></div></div></div>
+          <form class="cin" id="cf"><input id="ci" placeholder="Masuk untuk ikut chat" disabled aria-label="Tulis pesan" maxlength="200" autocomplete="off"><button class="csend" type="submit" disabled aria-label="Kirim pesan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button><button class="clogin" type="button" id="clg">Masuk untuk ikut chat</button></form>
+        </div>
+        <div class="cpan" id="c2" role="tabpanel" aria-labelledby="ct2" hidden><div class="pad"><p class="empty">Statistik pertandingan ini belum tersedia.</p></div></div>
+        <div class="cpan" id="c3" role="tabpanel" aria-labelledby="ct3" hidden><div class="pad"><p class="empty">Mini game dibuka saat pertandingan dimulai.</p></div></div>
+      </div>
+      <div class="rel"><h2>Konten terkait</h2>
+        <a class="relr" href="nonton.html"><span class="relt"><img src="assets/img/video-05.webp" alt=""></span><span><b>Serbia vs Germany</b><small>Siaran ulang · Bang Dara</small></span></a>
+        <a class="relr" href="nonton.html"><span class="relt"><img src="assets/img/video-06.webp" alt=""></span><span><b>Italy vs France</b><small>Siaran ulang · Om Bewok</small></span></a>
+        <a class="relr" href="nonton.html"><span class="relt"><img src="assets/img/stream-03.webp" alt=""></span><span><b>FC Bayern Munich vs FC Köln</b><small>Akan datang · Hari ini 19:00</small></span></a>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+<script src="assets/fav.js"></script>
+<script src="assets/ui.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function sync(){const on=NobarAuth.on();$('gate').hidden=on;
+  $('ci').disabled=!on;$('cf').querySelector('button').disabled=!on;$('ci').placeholder=on?'Tulis pesan':'Masuk untuk ikut chat';}
+sync();
+$('clg').addEventListener('click',()=>NobarAuth.ask('in'));
+$('fol').addEventListener('click',e=>{if(!NobarAuth.on()){NobarAuth.ask('in');return;}
+  const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Mengikuti':'Ikuti';});
+$('lk').addEventListener('click',e=>{if(!NobarAuth.on()){NobarAuth.ask('in');return;}
+  const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'2,4K+1':'2,4K';});
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;
+  const d=document.createElement('div');d.className='msg mine';d.innerHTML='<i class="mav" style="--h:350">K</i><div class="mb"><b style="--h:350">Kamu</b><span></span></div>';d.querySelector('span').textContent=v;if(/^(\p{Extended_Pictographic}|\s|\u200d|\ufe0f)+$/u.test(v))d.classList.add('big');$('msgs').appendChild(d);$('ci').value='';$('msgs').scrollTop=1e5;});
+const tabs=[...document.querySelectorAll('.ctabs .tab')];
+function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus();}});});
+$('msgs').scrollTop=1e5;
+</script>
+<script src="assets/m.js"></script>
+</body>
+</html>

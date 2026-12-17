@@ -1,0 +1,42 @@
+# Redesign khusus mobile (prototipe)
+
+Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama (Beranda, Jadwal, Siaran, Nonton, Events, Profil, dst.); yang berbeda hanya tampilan di layar HP (maks 720px). Spec fitur lengkap ada di `SPEC-hero-dan-favorit.md`.
+
+## Cara lihat
+- Di HP: buka `index.html`.
+- Di desktop: buka `lihat-di-desktop.html` (bingkai HP 412px, daftar halaman di kiri).
+
+## Perubahan khusus mobile (assets/m.css dan assets/m.js)
+- Header kaca buram dan selalu menempel di atas (sticky), tidak pernah hilang saat gulir.
+- Pemutar hero selebar layar dengan gradasi ke judul; tombol Tonton lebih besar dengan bayangan merah.
+- Menu bawah melayang berbentuk kapsul kaca; tab aktif berlatar merah lembut; ikut area aman iPhone.
+- Tautan "Lihat semua" tampil di judul section (sebelumnya disembunyikan di HP).
+- Kartu geser menampilkan sedikit kartu berikutnya (1,22 kartu per layar).
+- Target sentuh minimal 40-44px; toast naik di atas menu bawah.
+- Iklan strip 72px dipotong tengah agar tulisan besar (aset HP khusus tetap disarankan, lihat spec utama).
+
+## Belum
+- Belum diuji di perangkat fisik dan jaringan lambat.
+- Gestur (tarik untuk muat ulang, geser antar tab) belum ada.
+
+## Perubahan 17 Des 2026
+- Header sticky permanen; teks kompetisi di bawah hero diberi jarak lega.
+- Judul section yang kepanjangan bergerak pelan (marquee); tombol Lihat semua jadi panah bulat.
+- Nonton: panel Live chat, Statistik, Mini game tampil di atas Siaran langsung lainnya.
+- Jadwal: baris pertandingan memakai lebar penuh; filter status 4 tab plus tombol Favorit terpisah.
+- Liga populer: kartu horizontal berpanah, nama tidak terpotong.
+- Aturan Atur Beranda dan perubahan lain: lihat SPEC-hero-dan-favorit.md.
+
+## Beranda versi ringkas (17 Des 2026, usulan)
+- File: index-ringkas.html (desktop dan mobile). Membandingkan dengan index.html; belum jadi keputusan.
+- Perubahan: Live score dihapus dari Beranda; Siaran favoritmu jadi satu baris ajakan; kartu hanya menampilkan nama host (tanpa nama liga); satu iklan saja; Liga populer pindah ke bawah dan jadi baris pil kecil; di HP bar olahraga tidak menempel.
+- Tinggi halaman: desktop 3526 ke 2781 px (-21%), HP 4203 ke 3473 px (sekitar -17%).
+
+
+## Beranda ringkas jadi versi utama (17 Des 2026)
+
+- `index.html` sekarang = versi ringkas. Versi sebelumnya disimpan di `index-lama.html` (cadangan). `index-ringkas.html` hanya redirect ke `index.html`.
+- Dipangkas dari Beranda: section Live score, iklan kedua dst (sisa 1 slot), baris info host di kartu (sisa nama host), blok Siaran ulang dan highlight (diganti satu tautan ke halaman Siaran), kotak ajakan favorit jadi satu baris, Liga populer jadi baris pil, Host jadi kartu ringkas satu baris.
+- Tinggi halaman terukur: HP 4203 ke 3143 px (sekitar -25%).
+- Untuk dev: Live score dan Siaran ulang tetap ada di halaman masing-masing (Jadwal, Siaran). Keputusan menghapus Live score dari Beranda menunggu konfirmasi Alfred/AM.
+- Implementasi prototipe: `assets/ringkas.css` dan `assets/ringkas.js` merapikan DOM saat dimuat; dev tidak perlu meniru caranya, cukup hasil akhirnya.

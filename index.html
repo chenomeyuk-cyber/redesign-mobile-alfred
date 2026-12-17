@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOBARID | Beranda (prototipe v7)</title>
+<meta name="description" content="Prototipe Beranda NOBARID. Platform streaming: siaran utama di atas, kategori olahraga dan rel siaran di bawah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!--
+  Prototipe v7, Beranda. Palet dan font ikut redesign Yudi (HANDOFF.md).
+  Gambar: aset asli dari storage NobarID (assets/img, lihat manifest.json).
+  Data: match, liga, host, penonton, skor dari homepage asli (audit-ux-fitur-existing/bahan/teks.txt).
+  Asumsi (belum ada di data asli):
+   - jam jadwal berikutnya
+   - kartu skor sepak bola (tanpa poster) memakai grafis skor buatan + avatar NOBAR ID sebagai penyiar
+   - skor Dewa United vs Persita belum diketahui
+  Player = gambar siaran sebagai pengganti. Saat jadi, ganti <img id="lead-img"> dengan <video> HLS.
+  Angka live per olahraga dihitung otomatis dari kartu yang ada di halaman.
+  JUMLAH PENONTON kartu tanpa poster (skor sepak bola dan semua contoh) = ASUMSI.
+  DATA ASLI: 10 pertandingan sepak bola (skor, logo tim, logo kompetisi) dari homepage asli. Menit tayang 5 terakhir = ASUMSI.
+  CONTOH (bukan data asli): semua kartu olahraga selain bola, kecuali Dota 2 dan Expressway vs IBK Altos.
+  Slot iklan: lihat SPEC-hero-dan-favorit.md bagian Slot iklan (Beranda maksimal 2 strip, dipasang oleh assets/ui.js).
+-->
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/m.css">
+<link rel="stylesheet" href="assets/ringkas.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="NOBARID, beranda"><img src="assets/logo-nobarid.webp" alt="NOBARID" width="78" height="26"></a>
+    <nav class="nav" aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="jadwal.html">Jadwal</a><a href="live.html">Siaran Pertandingan</a><a href="berita.html">Berita</a><a href="event.html">Events</a></nav>
+    <div class="hdr-r">
+      <a class="search" href="cari.html" aria-label="Cari pertandingan, host, liga"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Cari pertandingan, host, liga</a>
+      <a class="icon-btn" href="cari.html" aria-label="Cari"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="btn btn-red btn-masuk" href="login.html" data-login>Masuk</a>
+      <div class="acct">
+        <button class="me" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">AL</button>
+        <div class="acct-m" hidden><a href="profil.html">Profil</a><a href="pengaturan.html">Pengaturan</a><a href="toko-koin.html">Tukar koin</a><button type="button" data-logout>Keluar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO: PLAYER + ANTREAN LIVE ============ -->
+<section class="hero" id="hero" aria-label="Siaran live">
+  <div class="amb" id="amb" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+
+    <div class="hero-main">
+      <a class="player" id="player" href="nonton.html" aria-label="Tonton siaran">
+        <img id="lead-img" src="assets/img/stream-02.webp" alt="" width="640" height="360">
+        <div class="pl-top"><span class="live"><i></i>Live</span><span class="vwr num" id="lead-v">12K menonton</span></div>
+        <span class="play"><svg><use href="#i-play"/></svg></span>
+        <div class="pl-art" id="pl-art" aria-hidden="true"></div>
+      </a>
+      <div class="hero-info">
+        <div class="hi-text">
+          <div class="lead-meta" id="lead-meta">Indonesian Super League &nbsp;·&nbsp; Sepak bola</div>
+          <h1 id="lead-t">Dewa United FC<em>vs</em>Persita Tangerang</h1>
+        </div>
+        <div class="chan" id="chan" role="group" aria-label="Pilih siaran"></div>
+        <a class="btn btn-red lead-cta" href="nonton.html" id="cta"><svg class="ico"><use href="#i-play"/></svg><span id="cta-t">Tonton di Bang Dara</span></a>
+      </div>
+    </div>
+
+    <aside class="queue" aria-labelledby="q-t">
+      <div class="q-h"><span class="live"><i></i>Live</span><h2 id="q-t">Sedang tayang sekarang</h2></div>
+      <div class="q-body" id="q-body">
+        <button class="q" type="button" aria-pressed="true" data-i="0"><span class="qt"><img src="assets/img/stream-02.webp" alt=""></span><span class="qb"><b>Dewa United vs Persita</b><span>Indonesian Super League</span><span class="qv num"><i></i>12K menonton</span></span></button>
+        <button class="q" type="button" aria-pressed="false" data-i="1"><span class="qt"><span class="qg" style="--wm:url(sports/cricket.svg)"><span class="qgt"><em>Kriket</em><b>India A</b><i>vs</i><b>Nepal</b></span></span></span><span class="qb"><b>India A vs Nepal</b><span>ACC Men's Asia Cup Rising Stars</span><span class="qv num"><i></i>8K menonton</span></span></button>
+        <button class="q" type="button" aria-pressed="false" data-i="2"><span class="qt"><span class="qg" style="--wm:url(sports/esport.svg)"><span class="qgt"><em>E-Sport</em><b>Inner Circle x Insanity</b><i>vs</i><b>Team Allied</b></span></span></span><span class="qb"><b>Inner Circle x Insanity vs Team Allied</b><span>Dota 2 European Pro League</span><span class="qv num"><i></i>7K menonton</span></span></button>
+        <button class="q" type="button" aria-pressed="false" data-i="3"><span class="qt"><span class="qg" style="--wm:url(sports/volleyball.svg)"><span class="qgt"><em>Voli</em><b>Expressway [W]</b><i>vs</i><b>IBK Altos [W]</b></span></span></span><span class="qb"><b>Expressway [W] vs IBK Altos [W]</b><span>South Korea: Volleyball League Women</span><span class="qv num"><i></i>6K menonton</span></span></button>
+      </div>
+      <div class="q-f"><span class="eyebrow num"><span data-tot></span> pertandingan live</span><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a></div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ============ FAVORITMU (diisi skrip dari favorit liga dan tim) ============ -->
+<section class="wrap fvh" id="fvh" aria-labelledby="fvh-t" hidden></section>
+
+<!-- ============ LIVE SCORE ============ -->
+<section class="wrap ls" aria-labelledby="ls-t">
+  <div class="sh"><h2 id="ls-t">Live score</h2><span class="cnt"><i></i>sepak bola</span><div class="sh-r"><a class="more" href="jadwal.html">Skor lengkap <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div></div>
+  <div class="rail">
+      <a class="lsc num" href="jadwal-detail.html?m=0" style="--p:97%"><span class="lh"><span class="lc"><img src="assets/logo/00b5ea4b9c77a65820943695a0245932.png" alt=""><span>Atush Cup</span></span><b><i></i>87'</b></span><span class="lr"><span class="nm" title="Urumqi Saierweiduo FC"><img src="assets/logo/3e403d89936c4aa66086db17c44c05eb.png" alt=""><span>Urumqi Saierweiduo FC</span></span><span class="dg">3</span></span><span class="lr l"><span class="nm" title="Hami FC"><img src="assets/logo/df51dada31f00135480910bb80985300.png" alt=""><span>Hami FC</span></span><span class="dg">1</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=1" style="--p:89%"><span class="lh"><span class="lc"><img src="assets/logo/57920ff59333c93f50109a187ab695a2.png" alt=""><span>Armenian First League</span></span><b><i></i>80'</b></span><span class="lr l"><span class="nm" title="Araks Ararat"><img src="assets/logo/e699ab861c04df1c7d462eadf89f0a1b.png" alt=""><span>Araks Ararat</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="Sardarapat B"><img src="assets/logo/698ef71d38b1c38ff23fcabae9192470.png" alt=""><span>Sardarapat B</span></span><span class="dg">2</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=2" style="--p:87%"><span class="lh"><span class="lc"><img src="assets/logo/57920ff59333c93f50109a187ab695a2.png" alt=""><span>Armenian First League</span></span><b><i></i>78'</b></span><span class="lr"><span class="nm" title="Ararat Yerevan II"><img src="assets/logo/5a8e3fe4bb97e3425c2b667c45dda35c.png" alt=""><span>Ararat Yerevan II</span></span><span class="dg">2</span></span><span class="lr"><span class="nm" title="Bentonit Idzhevan"><img src="assets/logo/b177b48f951b473e9e18dda8d1515b59.png" alt=""><span>Bentonit Idzhevan</span></span><span class="dg">2</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=3" style="--p:86%"><span class="lh"><span class="lc"><img src="assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png" alt=""><span>Paraguayan Reserve League</span></span><b><i></i>77'</b></span><span class="lr"><span class="nm" title="Deportivo Recoleta Reserves"><img src="assets/logo/36deff9d0e6d069cc822ed760f4e09e4.png" alt=""><span>Deportivo Recoleta Reserves</span></span><span class="dg">1</span></span><span class="lr l"><span class="nm" title="Guarani Asuncion Reserves"><img src="assets/logo/5d78aa574773e6f9bc16b5fa4a1d8e0d.png" alt=""><span>Guarani Asuncion Reserves</span></span><span class="dg">0</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=4" style="--p:86%"><span class="lh"><span class="lc"><img src="assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png" alt=""><span>Paraguayan Reserve League</span></span><b><i></i>77'</b></span><span class="lr"><span class="nm" title="Sportivo Ameliano Reserves"><img src="assets/logo/bea9ca5e1f24636c5bd5388e7e3e5c23.png" alt=""><span>Sportivo Ameliano Reserves</span></span><span class="dg">1</span></span><span class="lr"><span class="nm" title="Sportivo Luqueno Reserves"><img src="assets/logo/68d769a4c46bf807352c36c0d3a93be1.png" alt=""><span>Sportivo Luqueno Reserves</span></span><span class="dg">1</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=5" style="--p:50%"><span class="lh"><span class="lc"><img src="assets/logo/dc8217bf1c8219d1265fe704f1dd460b.png" alt=""><span>Armenian Premier League</span></span><b><i></i>HT</b></span><span class="lr"><span class="nm" title="FK Van Charentsavan"><img src="assets/logo/f233f6fd187259b5017a1cac48ddc1e6.png" alt=""><span>FK Van Charentsavan</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="Ararat-Armenia FC"><img src="assets/logo/445b142144eafa15449f92563fd1b978.png" alt=""><span>Ararat-Armenia FC</span></span><span class="dg">0</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=6" style="--p:50%"><span class="lh"><span class="lc"><img src="assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png" alt=""><span>Kenyan Premier League</span></span><b><i></i>HT</b></span><span class="lr l"><span class="nm" title="Bandari"><img src="assets/logo/a165d8c3da9a195bfc01fd1c41e91a02.png" alt=""><span>Bandari</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="Muranga"><img src="assets/logo/c3793c33377be4d92d492e2d7813762b.png" alt=""><span>Muranga</span></span><span class="dg">1</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=7" style="--p:50%"><span class="lh"><span class="lc"><img src="assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png" alt=""><span>Kenyan Premier League</span></span><b><i></i>HT</b></span><span class="lr"><span class="nm" title="Mathare United"><img src="assets/logo/bbce7c80d69f3823e51d6c4d23516ce0.png" alt=""><span>Mathare United</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="Kakamega Homeboyz"><img src="assets/logo/7a4d34e6c812c6a844f5166b8ce6602b.png" alt=""><span>Kakamega Homeboyz</span></span><span class="dg">0</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=8" style="--p:50%"><span class="lh"><span class="lc"><img src="assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png" alt=""><span>Moldovan Liga 1</span></span><b><i></i>HT</b></span><span class="lr l"><span class="nm" title="CF Univer Comrat"><img src="assets/logo/aa79cec1b99ea249d859a620f8049005.png" alt=""><span>CF Univer Comrat</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="Vulturii Cutezatori"><img src="assets/logo/1dd69add5feec8e9275350cd8c8b9517.png" alt=""><span>Vulturii Cutezatori</span></span><span class="dg">1</span></span></a>
+      <a class="lsc num" href="jadwal-detail.html?m=9" style="--p:50%"><span class="lh"><span class="lc"><img src="assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png" alt=""><span>Moldovan Liga 1</span></span><b><i></i>HT</b></span><span class="lr"><span class="nm" title="Iskra Stal Ribnita"><img src="assets/logo/774290bc5ff07f9019dba2a8ba43ecf4.png" alt=""><span>Iskra Stal Ribnita</span></span><span class="dg">0</span></span><span class="lr"><span class="nm" title="CF Sparta Selemet"><img src="assets/logo/e3278a23ff19e7851381eefe8f9b784b.png" alt=""><span>CF Sparta Selemet</span></span><span class="dg">0</span></span></a>
+            <a class="lsc more" href="jadwal.html"><span class="lm-n num">+6</span><span class="lm-t">pertandingan live lainnya</span><span class="lm-a">Skor lengkap <svg class="ico" style="width:14px;height:14px"><use href="#i-arrow"/></svg></span></a>
+      </div>
+</section>
+
+<!-- ============ BAR OLAHRAGA ============ -->
+<div class="spbar">
+  <div class="wrap">
+    <div class="spr"><nav class="spin" id="spin" aria-label="Loncat ke olahraga">
+      <a class="chip on" href="#s-soccer" data-t="s-soccer"><img src="assets/sports/soccer.svg" alt="">Sepak bola<b class="num" data-c="soccer"></b></a>
+      <a class="chip" href="#s-esport" data-t="s-esport"><img src="assets/sports/esport.svg" alt="">E-Sport<b class="num" data-c="esport"></b></a>
+      <a class="chip" href="#s-badminton" data-t="s-badminton"><img src="assets/sports/badminton.svg" alt="">Bulutangkis<b class="num" data-c="badminton"></b></a>
+      <a class="chip" href="#s-volley" data-t="s-volley"><img src="assets/sports/volleyball.svg" alt="">Voli<b class="num" data-c="volley"></b></a>
+    </nav>
+      <button class="chip chip-all" type="button" id="allbtn" aria-expanded="false" aria-controls="allsp"><span class="lb">12 olahraga lain</span><span class="lbm">+12</span><svg class="ico"><use href="#i-chev"/></svg></button></div>
+    <div class="allsp" id="allsp" hidden>
+      <a class="spt" href="olahraga.html?s=basketball" data-k="basketball"><img src="assets/sports/basketball.svg" alt="">Basket</a>
+      <a class="spt" href="olahraga.html?s=cricket" data-k="cricket"><img src="assets/sports/cricket.svg" alt="">Kriket</a>
+      <a class="spt" href="olahraga.html?s=mma" data-k="mma"><img src="assets/sports/mma.svg" alt="">MMA/UFC</a>
+      <a class="spt" href="olahraga.html?s=efootball" data-k="efootball"><img src="assets/sports/efootball.svg" alt="">Efootball</a>
+      <a class="spt" href="olahraga.html?s=tennis" data-k="tennis"><img src="assets/sports/tennis.svg" alt="">Tenis</a>
+      <a class="spt" href="olahraga.html?s=snooker" data-k="snooker"><img src="assets/sports/snooker.svg" alt="">Snooker</a>
+      <a class="spt" href="olahraga.html?s=baseball" data-k="baseball"><img src="assets/sports/baseball.svg" alt="">Bisbol</a>
+      <a class="spt" href="olahraga.html?s=icehockey" data-k="icehockey"><img src="assets/sports/icehockey.svg" alt="">Hoki es</a>
+      <a class="spt" href="olahraga.html?s=motosport" data-k="motosport"><img src="assets/sports/motosport.svg" alt="">Formula 1</a>
+      <a class="spt" href="olahraga.html?s=tabletennis" data-k="tabletennis"><img src="assets/sports/tabletennis.svg" alt="">Tenis meja</a>
+      <a class="spt" href="olahraga.html?s=americanfootball" data-k="americanfootball"><img src="assets/sports/americanfootball.svg" alt="">Football Amerika</a>
+      <a class="spt" href="olahraga.html?s=rugby" data-k="rugby"><img src="assets/sports/rugby.svg" alt="">Rugby</a>
+      <a class="allsp-m" href="favorit.html?t=sp">Kelola olahraga favorit</a></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="blk sport" id="s-soccer" data-sport="soccer" aria-labelledby="soccer-t"><div class="sh"><h2 id="soccer-t"><img src="assets/sports/soccer.svg" alt="">Sepak bola</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div></div><div class="rail">
+      <a class="card is-live" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-02.webp" alt=""><span class="bd bd-live"><i></i>Live</span><span class="vw num">8K</span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>Dewa United FC vs Persita Tangerang</h3><p><b>Bang Dara</b> · Indonesian Super League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-01.webp" alt=""><span class="bd bd-live"><i></i>Live</span><span class="vw num">4K</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Dewa United FC vs Persita Tangerang</h3><p><b>Om Bewok</b> · Indonesian Super League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">87'</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/3e403d89936c4aa66086db17c44c05eb.png" alt=""><b>Urumqi Saierweiduo FC</b></div><div class="s vs"><img src="assets/logo/00b5ea4b9c77a65820943695a0245932.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/df51dada31f00135480910bb80985300.png" alt=""><b>Hami FC</b></div></div><span class="vw num">2,3K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Urumqi Saierweiduo FC vs Hami FC</h3><p><b>NOBAR ID</b> · Atush Cup</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">80'</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/e699ab861c04df1c7d462eadf89f0a1b.png" alt=""><b>Araks Ararat</b></div><div class="s vs"><img src="assets/logo/57920ff59333c93f50109a187ab695a2.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/698ef71d38b1c38ff23fcabae9192470.png" alt=""><b>Sardarapat B</b></div></div><span class="vw num">1,8K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Araks Ararat vs Sardarapat B</h3><p><b>NOBAR ID</b> · Armenian First League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">78'</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/5a8e3fe4bb97e3425c2b667c45dda35c.png" alt=""><b>Ararat Yerevan II</b></div><div class="s vs"><img src="assets/logo/57920ff59333c93f50109a187ab695a2.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/b177b48f951b473e9e18dda8d1515b59.png" alt=""><b>Bentonit Idzhevan</b></div></div><span class="vw num">1,4K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Ararat Yerevan II vs Bentonit Idzhevan</h3><p><b>NOBAR ID</b> · Armenian First League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">77'</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/36deff9d0e6d069cc822ed760f4e09e4.png" alt=""><b>Deportivo Recoleta Reserves</b></div><div class="s vs"><img src="assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/5d78aa574773e6f9bc16b5fa4a1d8e0d.png" alt=""><b>Guarani Asuncion Reserves</b></div></div><span class="vw num">1,1K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Deportivo Recoleta Reserves vs Guarani Asuncion Reserves</h3><p><b>NOBAR ID</b> · Paraguayan Reserve League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">77'</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/bea9ca5e1f24636c5bd5388e7e3e5c23.png" alt=""><b>Sportivo Ameliano Reserves</b></div><div class="s vs"><img src="assets/logo/e8cdbf4ab34796b8c46b0635df8c715f.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/68d769a4c46bf807352c36c0d3a93be1.png" alt=""><b>Sportivo Luqueno Reserves</b></div></div><span class="vw num">920</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Sportivo Ameliano Reserves vs Sportivo Luqueno Reserves</h3><p><b>NOBAR ID</b> · Paraguayan Reserve League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">HT</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/f233f6fd187259b5017a1cac48ddc1e6.png" alt=""><b>FK Van Charentsavan</b></div><div class="s vs"><img src="assets/logo/dc8217bf1c8219d1265fe704f1dd460b.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/445b142144eafa15449f92563fd1b978.png" alt=""><b>Ararat-Armenia FC</b></div></div><span class="vw num">1,6K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>FK Van Charentsavan vs Ararat-Armenia FC</h3><p><b>NOBAR ID</b> · Armenian Premier League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">HT</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/a165d8c3da9a195bfc01fd1c41e91a02.png" alt=""><b>Bandari</b></div><div class="s vs"><img src="assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/c3793c33377be4d92d492e2d7813762b.png" alt=""><b>Muranga</b></div></div><span class="vw num">1,2K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Bandari vs Muranga</h3><p><b>NOBAR ID</b> · Kenyan Premier League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">HT</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/bbce7c80d69f3823e51d6c4d23516ce0.png" alt=""><b>Mathare United</b></div><div class="s vs"><img src="assets/logo/94fb67eb14949c376ff2c1bdee5d7062.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/7a4d34e6c812c6a844f5166b8ce6602b.png" alt=""><b>Kakamega Homeboyz</b></div></div><span class="vw num">780</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Mathare United vs Kakamega Homeboyz</h3><p><b>NOBAR ID</b> · Kenyan Premier League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">HT</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/aa79cec1b99ea249d859a620f8049005.png" alt=""><b>CF Univer Comrat</b></div><div class="s vs"><img src="assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/1dd69add5feec8e9275350cd8c8b9517.png" alt=""><b>Vulturii Cutezatori</b></div></div><span class="vw num">1,0K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>CF Univer Comrat vs Vulturii Cutezatori</h3><p><b>NOBAR ID</b> · Moldovan Liga 1</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen sc"><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gm num">HT</span></div><div class="gm3 num"><div class="t"><img src="assets/logo/774290bc5ff07f9019dba2a8ba43ecf4.png" alt=""><b>Iskra Stal Ribnita</b></div><div class="s vs"><img src="assets/logo/c5d61ed8df2e5abe2c5ea830d7ca9fa7.png" alt=""><b>VS</b></div><div class="t"><img src="assets/logo/e3278a23ff19e7851381eefe8f9b784b.png" alt=""><b>CF Sparta Selemet</b></div></div><span class="vw num">640</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Iskra Stal Ribnita vs CF Sparta Selemet</h3><p><b>NOBAR ID</b> · Moldovan Liga 1</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-03.webp" alt=""><span class="bd bd-time num">Hari ini 19:00</span><span class="bell" aria-label="Ingatkan saya"><svg class="ico"><use href="#i-bell"/></svg></span></div><div class="cb"><span class="avs"><img src="assets/img/avatar-02.webp" alt=""><img src="assets/img/avatar-03.webp" alt=""></span><div><h3>FC Bayern Munich vs FC Köln</h3><p><b>Om Bewok, Bang Dara</b> · Bundesliga</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-04.webp" alt=""><span class="bd bd-time num">Hari ini 20:30</span><span class="bell" aria-label="Ingatkan saya"><svg class="ico"><use href="#i-bell"/></svg></span></div><div class="cb"><span class="avs"><img src="assets/img/avatar-02.webp" alt=""><img src="assets/img/avatar-03.webp" alt=""></span><div><h3>Kahraba Ismailia vs Ceramica Cleopatra FC</h3><p><b>Om Bewok, Bang Dara</b> · Egyptian Scores Cup</p></div></div></a>
+    </div></section>
+
+  <!-- ============ LIGA ============ -->
+  <section class="blk" aria-labelledby="liga-t">
+    <div class="sh"><h2 id="liga-t">Liga populer</h2></div>
+    <div class="ligas">
+      <a class="lg-t" href="liga.html?l=Indonesian%20Super%20League"><img src="assets/img/liga-01.png" alt="">Indonesian Super League</a>
+      <a class="lg-t" href="liga.html?l=UEFA%20Champions%20League"><img src="assets/img/liga-02.png" alt="">UEFA Champions League</a>
+      <a class="lg-t" href="liga.html?l=NBA"><img src="assets/img/liga-03.png" alt="">NBA</a>
+      <a class="lg-t" href="liga.html?l=English%20Premier%20League"><img src="assets/img/liga-04.png" alt="">English Premier League</a>
+      <a class="lg-t" href="liga.html?l=UEFA%20Europa%20League"><img src="assets/img/liga-05.png" alt="">UEFA Europa League</a>
+      <a class="lg-t" href="liga.html?l=Bundesliga"><img src="assets/img/liga-06.png" alt="">Bundesliga</a>
+      <a class="lg-t" href="liga.html?l=Spanish%20La%20Liga"><img src="assets/img/liga-07.png" alt="">Spanish La Liga</a>
+      <a class="lg-t" href="liga.html?l=Italian%20Serie%20A"><img src="assets/img/liga-08.png" alt="">Italian Serie A</a>
+      <a class="lg-t" href="liga.html?l=French%20Ligue%201"><img src="assets/img/liga-09.png" alt="">French Ligue 1</a>
+      <a class="lg-t" href="liga.html?l=Netherlands%20Eredivisie"><img src="assets/img/liga-10.png" alt="">Netherlands Eredivisie</a>
+      </div>
+  </section>
+
+  <section class="blk sport" id="s-esport" data-sport="esport" aria-labelledby="esport-t"><div class="sh"><h2 id="esport-t"><img src="assets/sports/esport.svg" alt="">E-Sport</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div></div><div class="rail">
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/esport.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">E-Sport</span></div><div class="tb"><em>Dota 2 European Pro League</em><b>Inner Circle x Insanity</b><i>vs</i><b>Team Allied</b></div><span class="vw num">7K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Inner Circle x Insanity vs Team Allied</h3><p><b>NOBAR ID</b> · Dota 2 European Pro League</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/esport.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">E-Sport</span></div><div class="tb"><em>MPL Indonesia</em><b>RRQ Hoshi</b><i>vs</i><b>EVOS Legends</b></div><span class="vw num">5,4K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>RRQ Hoshi vs EVOS Legends</h3><p><b>NOBAR ID</b> · MPL Indonesia</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-05.webp" alt=""><span class="bd bd-time num">Hari ini 22:00</span><span class="bell" aria-label="Ingatkan saya"><svg class="ico"><use href="#i-bell"/></svg></span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Om Bewok vs Everybody</h3><p><b>Om Bewok</b> · Mobile Legends</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/stream-06.webp" alt=""><span class="bd bd-time num">Hari ini 23:30</span><span class="bell" aria-label="Ingatkan saya"><svg class="ico"><use href="#i-bell"/></svg></span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>Bang Dara vs Everybody</h3><p><b>Bang Dara</b> · Mobile Legends</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/esport.svg" alt=""><div class="gtop"><span class="bd bd-time num">Hari ini 21:00</span><span class="gsp">E-Sport</span></div><div class="tb"><em>MPL Indonesia</em><b>ONIC Esports</b><i>vs</i><b>Alter Ego</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>ONIC Esports vs Alter Ego</h3><p><b>NOBAR ID</b> · MPL Indonesia</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/esport.svg" alt=""><div class="gtop"><span class="bd bd-time num">Besok 15:00</span><span class="gsp">E-Sport</span></div><div class="tb"><em>MPL Indonesia</em><b>Geek Fam</b><i>vs</i><b>Bigetron Alpha</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Geek Fam vs Bigetron Alpha</h3><p><b>NOBAR ID</b> · MPL Indonesia</p></div></div></a>
+    </div></section>
+
+  <section class="blk sport" id="s-badminton" data-sport="badminton" aria-labelledby="badminton-t"><div class="sh"><h2 id="badminton-t"><img src="assets/sports/badminton.svg" alt="">Bulutangkis</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div></div><div class="rail">
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/badminton.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Bulutangkis</span></div><div class="tb"><em>Indonesia Masters</em><b>Jonatan Christie</b><i>vs</i><b>Shi Yu Qi</b></div><span class="vw num">3,2K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Jonatan Christie vs Shi Yu Qi</h3><p><b>NOBAR ID</b> · Indonesia Masters</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/badminton.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Bulutangkis</span></div><div class="tb"><em>Indonesia Masters</em><b>Anthony Ginting</b><i>vs</i><b>Kodai Naraoka</b></div><span class="vw num">2,6K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Anthony Ginting vs Kodai Naraoka</h3><p><b>NOBAR ID</b> · Indonesia Masters</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/badminton.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Bulutangkis</span></div><div class="tb"><em>Indonesia Masters</em><b>Gregoria Mariska Tunjung</b><i>vs</i><b>Ratchanok Intanon</b></div><span class="vw num">1,9K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Gregoria Mariska Tunjung vs Ratchanok Intanon</h3><p><b>NOBAR ID</b> · Indonesia Masters</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/badminton.svg" alt=""><div class="gtop"><span class="bd bd-time num">Hari ini 19:30</span><span class="gsp">Bulutangkis</span></div><div class="tb"><em>Indonesia Masters</em><b>Fajar Alfian</b><i>vs</i><b>Kim Won Ho</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Fajar Alfian vs Kim Won Ho</h3><p><b>NOBAR ID</b> · Indonesia Masters</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/badminton.svg" alt=""><div class="gtop"><span class="bd bd-time num">Hari ini 20:30</span><span class="gsp">Bulutangkis</span></div><div class="tb"><em>Indonesia Masters</em><b>Apriyani Rahayu</b><i>vs</i><b>Chen Qing Chen</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Apriyani Rahayu vs Chen Qing Chen</h3><p><b>NOBAR ID</b> · Indonesia Masters</p></div></div></a>
+    </div></section>
+
+  <section class="blk sport" id="s-volley" data-sport="volley" aria-labelledby="volley-t"><div class="sh"><h2 id="volley-t"><img src="assets/sports/volleyball.svg" alt="">Voli</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div></div><div class="rail">
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/volleyball.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Voli</span></div><div class="tb"><em>South Korea: Volleyball League Women</em><b>Expressway [W]</b><i>vs</i><b>IBK Altos [W]</b></div><span class="vw num">6K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Expressway [W] vs IBK Altos [W]</h3><p><b>NOBAR ID</b> · South Korea: Volleyball League Women</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/volleyball.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Voli</span></div><div class="tb"><em>Proliga</em><b>Jakarta Pertamina Enduro</b><i>vs</i><b>Jakarta Bhayangkara Presisi</b></div><span class="vw num">2,1K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Jakarta Pertamina Enduro vs Jakarta Bhayangkara Presisi</h3><p><b>NOBAR ID</b> · Proliga</p></div></div></a>
+      <a class="card is-live" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/volleyball.svg" alt=""><div class="gtop"><span class="bd bd-live"><i></i>Live</span><span class="gsp">Voli</span></div><div class="tb"><em>Proliga</em><b>Gresik Petrokimia</b><i>vs</i><b>Surabaya Samator</b></div><span class="vw num">1,5K</span></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Gresik Petrokimia vs Surabaya Samator</h3><p><b>NOBAR ID</b> · Proliga</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/volleyball.svg" alt=""><div class="gtop"><span class="bd bd-time num">Hari ini 19:00</span><span class="gsp">Voli</span></div><div class="tb"><em>Proliga</em><b>Bandung bjb Tandamata</b><i>vs</i><b>Jakarta Popsivo Polwan</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Bandung bjb Tandamata vs Jakarta Popsivo Polwan</h3><p><b>NOBAR ID</b> · Proliga</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th gen tx"><img class="wm" src="assets/sports/volleyball.svg" alt=""><div class="gtop"><span class="bd bd-time num">Besok 16:00</span><span class="gsp">Voli</span></div><div class="tb"><em>Proliga</em><b>Jakarta Livin Mandiri</b><i>vs</i><b>Jakarta Electric PLN</b></div></div><div class="cb"><img class="av" src="assets/img/avatar-04.webp" alt=""><div><h3>Jakarta Livin Mandiri vs Jakarta Electric PLN</h3><p><b>NOBAR ID</b> · Proliga</p></div></div></a>
+    </div></section>
+
+  <!-- ============ SIARAN ULANG / HIGHLIGHT ============ -->
+  <section class="blk" aria-label="Siaran ulang dan highlight">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t2" aria-selected="true" aria-controls="p2">Siaran ulang</button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Highlight</button>
+      <div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div>
+    </div>
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2"><div class="rail">
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-05.webp" alt=""><span class="dur num">1:36:21</span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>Serbia vs Germany</h3><p><b>Bang Dara</b> · <span class="num">3K</span> ditonton · 6 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-06.webp" alt=""><span class="dur num">1:41:03</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Italy vs France</h3><p><b>Om Bewok</b> · <span class="num">5K</span> ditonton · 6 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-07.webp" alt=""><span class="dur num">1:42:32</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Atletico Madrid vs FC Barcelona</h3><p><b>Om Bewok</b> · <span class="num">3K</span> ditonton · 2 minggu lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-08.webp" alt=""><span class="dur num">1:48:40</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Manchester United vs Aston Villa</h3><p><b>Om Bewok</b> · <span class="num">1K</span> ditonton · 2 minggu lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-09.webp" alt=""><span class="dur num">1:50:12</span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>Valencia CF vs Real Madrid</h3><p><b>Bang Dara</b> · <span class="num">2K</span> ditonton · 3 minggu lalu</p></div></div></a>
+    </div></div>
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="rail">
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-01.webp" alt=""><span class="dur num">10:33</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Denmark vs Norway (2-3)</h3><p><b>Om Bewok</b> · <span class="num">6K</span> ditonton · 2 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-02.webp" alt=""><span class="dur num">6:50</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Germany vs Netherlands (5-0)</h3><p><b>Om Bewok</b> · <span class="num">3K</span> ditonton · 3 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-03.webp" alt=""><span class="dur num">5:26</span></div><div class="cb"><img class="av" src="assets/img/avatar-02.webp" alt=""><div><h3>Spain vs England (2-3)</h3><p><b>Om Bewok</b> · <span class="num">4K</span> ditonton · 4 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-04.webp" alt=""><span class="dur num">6:20</span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>Portugal vs Denmark (1-4)</h3><p><b>Bang Dara</b> · <span class="num">2K</span> ditonton · 5 hari lalu</p></div></div></a>
+      <a class="card" href="nonton.html"><div class="th"><img class="ph" src="assets/img/video-10.webp" alt=""><span class="dur num">4:48</span></div><div class="cb"><img class="av" src="assets/img/avatar-03.webp" alt=""><div><h3>AEK Athens vs Real Madrid</h3><p><b>Bang Dara</b> · <span class="num">2K</span> ditonton · 6 hari lalu</p></div></div></a>
+    </div></div>
+  </section>
+
+  <!-- ============ HOST ============ -->
+  <section class="blk" aria-labelledby="host-t">
+    <div class="sh"><h2 id="host-t">Nobar bareng host</h2><div class="sh-r"><a class="more" href="live.html">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="grid3">
+      <a class="host" href="host.html"><img src="assets/img/avatar-02.webp" alt=""><b>Om Bewok</b><span class="st"><i></i>Live · Dewa United vs Persita</span><span class="fl num">105 pengikut</span></a>
+      <a class="host" href="host.html"><img src="assets/img/avatar-03.webp" alt=""><b>Bang Dara</b><span class="st"><i></i>Live · Dewa United vs Persita</span><span class="fl num">65 pengikut</span></a>
+      <a class="host" href="host.html"><img src="assets/img/avatar-04.webp" alt=""><b>NOBAR ID</b><span class="st"><i></i>Live · 4 pertandingan</span><span class="fl">Siaran resmi tanpa host</span></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <img src="assets/logo-nobarid.webp" alt="NOBARID" width="66" height="22">
+    <span>© 2026 NOBARID. Seluruh hak dilindungi.</span>
+    <nav aria-label="Footer"><a href="bantuan.html">Unduh aplikasi</a><a href="bantuan.html">Bantuan</a></nav>
+  </div>
+</footer>
+
+<nav class="bnav" aria-label="Navigasi bawah"><a href="index.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Beranda</a><a href="jadwal.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 10h17M8 3v4M16 3v4"/></svg>Jadwal</a><a href="live.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 20h8M12 17v3"/></svg>Siaran</a><a href="event.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 0 1 0-5c3 0 4 5 4 5Zm0 0h4a2.5 2.5 0 0 0 0-5c-3 0-4 5-4 5Z"/></svg>Events</a><a href="berita.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4ZM18 8h1a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2M8.5 8h6M8.5 12h6M8.5 16h3"/></svg>Berita</a></nav>
+
+<script src="assets/ui.js"></script>
+<script src="assets/sport-extra.js"></script>
+<script>
+/* Beranda: user memilih sampai 3 olahraga (bebas), minimal 1. Tanpa pilihan, tampil bawaan: Sepak bola, E-Sport, Bulutangkis. */
+(function(){
+  const bar=document.getElementById('spin'),btn=document.getElementById('allbtn'),pan=document.getElementById('allsp');
+  if(!bar||!btn||!pan)return;
+  const EX=window.SPORT_EXTRA||{},MAX=3,DEFK=['soccer','esport','badminton'],SID={volleyball:'volley'},idOf=k=>'s-'+(SID[k]||k);
+  const META={soccer:['Sepak bola','assets/sports/soccer.svg'],esport:['E-Sport','assets/sports/esport.svg'],badminton:['Bulutangkis','assets/sports/badminton.svg'],volleyball:['Voli','assets/sports/volleyball.svg']};
+  pan.querySelectorAll('.spt').forEach(a=>{META[a.dataset.k]=[[].filter.call(a.childNodes,n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),a.querySelector('img').getAttribute('src')];});
+  let l=[];try{l=JSON.parse(localStorage.getItem('nobar-fav-sp')||'[]')}catch(e){}
+  let home=l.filter((k,i)=>META[k]&&l.indexOf(k)===i).slice(0,MAX);if(!home.length)home=DEFK.slice();
+  window.HOME_SPORTS=home.slice();
+  ['soccer','esport','badminton','volleyball'].forEach(k=>{if(home.indexOf(k)<0){const s=document.getElementById(idOf(k));if(s)s.remove();const c=bar.querySelector('.chip[data-t="'+idOf(k)+'"]');if(c)c.remove();}});
+  const first=document.querySelector('.sport'),anchor=first?first.previousElementSibling:null,cnt=k=>(EX[k]||[]).filter(h=>h.indexOf('is-live')>-1).length;
+  home.forEach(k=>{
+    if(document.getElementById(idOf(k)))return;
+    const nm=META[k][0],ic=META[k][1],cards=EX[k]||[];
+    const c=document.createElement('a');c.className='chip';c.href='#'+idOf(k);c.dataset.t=idOf(k);
+    c.innerHTML='<img src="'+ic+'" alt="">'+nm+'<b class="num" data-c="'+k+'"></b>';bar.appendChild(c);
+    const sec=document.createElement('section');sec.className='blk sport';sec.id=idOf(k);sec.dataset.sport=k;sec.setAttribute('aria-labelledby',k+'-t');
+    sec.innerHTML='<div class="sh"><h2 id="'+k+'-t"><img src="'+ic+'" alt="">'+nm+'</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="olahraga.html?s='+k+'">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a>'+(cards.length?'<span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span>':'')+'</div></div>'+(cards.length?'<div class="rail">'+cards.join('')+'</div>':'<p class="fve">Belum ada siaran '+nm+' di prototipe ini.</p>');
+    (anchor||document.querySelector('.spbar')).after(sec);
+  });
+  /* urutkan section dan chip sesuai urutan pilihan */
+  if(anchor){let prev=anchor;home.forEach(k=>{const s=document.getElementById(idOf(k));if(s){prev.after(s);prev=s;}});}
+  home.forEach(k=>{const c=bar.querySelector('.chip[data-t="'+idOf(k)+'"]');if(c)bar.appendChild(c);});
+  const f=bar.querySelector('.chip');if(f){bar.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));f.classList.add('on');}
+  pan.querySelectorAll('.spt').forEach(a=>{if(home.indexOf(a.dataset.k)>-1){a.classList.add('on');a.insertAdjacentHTML('beforeend','<i class="spk" aria-label="Diikuti">&#9733;</i>');}});
+  btn.querySelector('.lb').textContent='Atur olahraga';btn.querySelector('.lbm').textContent='Atur';
+  [].forEach.call(bar.querySelectorAll('.chip'),function(c){var t=[].filter.call(c.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})[0];if(!t)return;var sp=document.createElement('span');sp.className='cl';sp.textContent=t.textContent.trim();c.setAttribute('aria-label',sp.textContent);c.replaceChild(sp,t);});
+})();
+</script>
+<script src="assets/atur.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// hitung live per olahraga dari kartu yang ada
+document.querySelectorAll('.sport').forEach(s=>{
+  const n=s.querySelectorAll('.card.is-live').length;
+  s.querySelector('[data-n]').textContent=n;
+  const c=document.querySelector('[data-c="'+s.dataset.sport+'"]'); if(c) c.textContent=n;
+});
+document.querySelectorAll('[data-tot]').forEach(e=>e.textContent=document.querySelectorAll('.sport .card.is-live').length);
+
+// ---- hero: pilih siaran di antrean, player ikut berganti ----
+const AV={ob:'assets/img/avatar-02.webp',bd:'assets/img/avatar-03.webp',nb:'assets/img/avatar-04.webp'};
+const LIVE=[
+  {meta:'Indonesian Super League · Sepak bola',a:'Dewa United FC',b:'Persita Tangerang',art:false,
+   hosts:[{n:'Om Bewok',v:'4K',img:'assets/img/stream-01.webp',av:AV.ob},{n:'Bang Dara',v:'8K',img:'assets/img/stream-02.webp',av:AV.bd}],pick:1,total:'12K'},
+  {meta:"ACC Men's Asia Cup Rising Stars · Kriket",a:'India A',b:'Nepal',art:true,hosts:[{n:'NOBAR ID',v:'8K',img:'',sp:'cricket',av:AV.nb}],pick:0,total:'8K'},
+  {meta:'Dota 2 European Pro League · E-Sport',a:'Inner Circle x Insanity',b:'Team Allied',art:true,hosts:[{n:'NOBAR ID',v:'7K',img:'',sp:'esport',av:AV.nb}],pick:0,total:'7K'},
+  {meta:'South Korea: Volleyball League Women · Voli',a:'Expressway [W]',b:'IBK Altos [W]',art:true,hosts:[{n:'NOBAR ID',v:'6K',img:'',sp:'volleyball',av:AV.nb}],pick:0,total:'6K'}
+];
+let cur=0,host=0;
+function paint(){
+  const m=LIVE[cur],h=m.hosts[host];
+  if(m.art){$('player').style.setProperty("--wm","url(sports/"+h.sp+".svg)");$('amb').style.backgroundImage='none';}else{$('lead-img').src=h.img;$('amb').style.backgroundImage='url('+h.img+')';}
+  $('player').classList.toggle('art',m.art);
+  $('pl-art').innerHTML=m.a+'<em>vs</em>'+m.b;
+  $('lead-v').textContent=m.total+' menonton';
+  $('lead-meta').innerHTML=m.meta.replace(' · ','&nbsp;&nbsp;·&nbsp;&nbsp;');
+  $('lead-t').innerHTML=m.a+'<em>vs</em>'+m.b;
+  $('cta-t').textContent='Tonton di '+h.n;
+  const c=$('chan');
+  if(m.hosts.length>1){
+    c.innerHTML='<span class="chan-l">'+m.hosts.length+' siaran</span>'+m.hosts.map((x,i)=>'<button type="button" aria-pressed="'+(i===host)+'" data-h="'+i+'"><img src="'+x.av+'" alt="">'+x.n+' <small class="num">'+x.v+'</small></button>').join('');
+  }else{
+    c.innerHTML='<span class="by"><img src="'+h.av+'" alt="" width="30" height="30" style="border-radius:50%">Siaran oleh '+h.n+'</span>';
+  }
+}
+$('chan').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;host=+b.dataset.h;paint();});
+document.querySelectorAll('.q').forEach(q=>q.addEventListener('click',()=>{
+  document.querySelectorAll('.q').forEach(x=>x.setAttribute('aria-pressed',x===q));
+  cur=+q.dataset.i;host=LIVE[cur].pick;paint();
+}));
+host=LIVE[0].pick;paint();
+
+
+// ---- bar olahraga: chip menandai bagian yang sedang terlihat ----
+const spin=$('spin');
+const chips=[...spin.querySelectorAll('.chip[data-t]')];
+function mark(id){
+  chips.forEach(c=>{const on=c.dataset.t===id;c.classList.toggle('on',on);if(on)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current');});
+  const a=chips.find(c=>c.dataset.t===id);
+  if(a&&spin.scrollWidth>spin.clientWidth){spin.scrollTo({left:a.offsetLeft-spin.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}
+}
+let lock=0;
+chips.forEach(c=>c.addEventListener('click',()=>{mark(c.dataset.t);lock=Date.now()+900;}));
+const io=new IntersectionObserver(es=>{
+  if(Date.now()<lock)return;
+  es.forEach(e=>{if(e.isIntersecting)mark(e.target.id);});
+},{rootMargin:'-180px 0px -55% 0px'});
+chips.forEach(c=>io.observe($(c.dataset.t)));
+
+// panel "olahraga lain"
+// (tombol "Tambah olahraga / liga" ditangani assets/atur.js)
+
+// panah rel: geser satu halaman, nonaktif di ujung
+document.querySelectorAll('.rail').forEach(r=>{
+  const wrap=r.closest('.panel')?r.closest('section').querySelector('.tabs'):r.previousElementSibling;
+  if(!wrap) return;
+  const btns=[...wrap.querySelectorAll('.ar')];
+  if(!btns.length) return;
+  const upd=()=>{btns.forEach(b=>{b.disabled=b.dataset.d==='-1'?r.scrollLeft<=2:r.scrollLeft+r.clientWidth>=r.scrollWidth-2;});};
+  btns.forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(+b.dataset.d)*r.clientWidth*.9,behavior:'smooth'})));
+  r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+});
+
+// tab siaran ulang / highlight
+const tabs=[...document.querySelectorAll('.tab')];
+function show(t){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    $(x.getAttribute('aria-controls')).hidden=!on;});
+  window.dispatchEvent(new Event('resize'));
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>show(t));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus();
+    }
+  });
+});
+</script>
+<script src="assets/fav.js"></script>
+<script src="assets/matches.js"></script>
+<script>
+/* Favorit: liga = semua laganya, tim = hanya laga tim itu. Favorit naik ke atas di Beranda.
+   DATA: daftar pertandingan dari data jadwal (contoh/asumsi sama seperti Jadwal). */
+(function(){
+  if(!window.NF||!window.NOBAR_DATA)return;
+  const ALL=NOBAR_DATA.matches, SOC=ALL.filter(m=>m.sp==='soccer'), TODAY=2;
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const SM='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8Z" fill="currentColor"/></svg>';
+  const ST={live:0,up:1,end:2};
+  function lsc(m){
+    const s=(m.sc||'0-0').split('-'),live=m.st==='live',up=m.st==='up';
+    const st=live?'<b><i></i>'+esc(m.mn)+'</b>':up?'<b>'+m.t+'</b>':'<b>FT</b>';
+    const p=live?(m.mn==='HT'?50:Math.min(100,Math.round(parseInt(m.mn)/90*100))):up?0:100;
+    const row=(n,l,g,c)=>'<span class="lr'+c+'"><span class="nm" title="'+esc(n)+'">'+(l?'<img src="'+l+'" alt="">':'')+'<span>'+esc(n)+'</span></span><span class="dg">'+g+'</span></span>';
+    return '<a class="lsc num" href="jadwal-detail.html?m='+m.id+'" style="--p:'+p+'%"><span class="lh"><span class="lc">'+(m.lgl?'<img src="'+m.lgl+'" alt="">':'')+'<span>'+esc(m.lg)+'</span></span>'+st+'</span>'+row(m.h,m.hl,up?'-':s[0],'')+row(m.a,m.al,up?'-':s[1],' l')+'</a>';
+  }
+  function chip(n,l){return '<span class="fvc">'+(l?'<img src="'+l+'" alt="">':'')+esc(n)+'</span>';}
+  const SUG=['Indonesian Super League','English Premier League','UEFA Champions League','Spanish La Liga','Italian Serie A'];
+  function build(){
+    const root=document.getElementById('fvh');
+    const lgMap={};SOC.forEach(m=>{lgMap[m.lg]=m.lgl;});
+    const head='<div class="sh"><h2 id="fvh-t">Siaran favoritmu</h2><div class="sh-r"><a class="more" href="favorit.html">Kelola favorit <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a></div></div>';
+    if(!NF.count()){
+      const sug=SUG.filter(n=>lgMap[n]!==undefined);
+      root.innerHTML=head+'<div class="fvn"><div><b>Ikuti liga dan tim favoritmu</b><span>Room siarannya (host maupun tanpa host) tampil paling atas di Beranda, Siaran Pertandingan, dan Jadwal. Ikuti liga untuk semua laganya, atau ikuti tim saja.</span></div><div class="fvq">'+sug.map(n=>'<button type="button" class="fvt" data-l="'+esc(n)+'">'+(lgMap[n]?'<img src="'+lgMap[n]+'" alt="">':'')+esc(n)+'</button>').join('')+'<a class="fvt more" href="favorit.html">Pilih lainnya</a></div></div>';
+      root.hidden=false;return;
+    }
+    const src=document.querySelector('#s-soccer a.card'),box=src?src.parentElement:null;
+    const rooms=box?[...box.querySelectorAll(':scope>a.card')].map(x=>({e:x,w:NF.cardFav(x)})).filter(o=>o.w):[];
+    rooms.sort((x,y)=>(y.e.classList.contains('is-live')-x.e.classList.contains('is-live')));
+    const chips=NF.leagues().map(n=>chip(n,lgMap[n])).concat(NF.teams().map(n=>{const m=SOC.find(x=>x.h===n||x.a===n);return chip(n,m?(m.h===n?m.hl:m.al):'');})).join('');
+    root.innerHTML=head+'<div class="fvr">'+chips+'</div>'+(rooms.length?'<div class="'+box.className+' fvrooms"></div>':'<p class="fve">Belum ada room siaran dari liga dan tim yang kamu ikuti. Cek <a href="live.html">Live</a> atau <a href="jadwal.html">Jadwal</a>.</p>');
+    if(rooms.length){const g=root.querySelector('.fvrooms');rooms.forEach(o=>{const c=o.e.cloneNode(true);g.appendChild(c);NF.badge(c,o.w);});}
+    root.hidden=false;
+  }
+  build();
+  document.getElementById('fvh').addEventListener('click',e=>{const b=e.target.closest('.fvt[data-l]');if(!b)return;NF.toggleL(b.dataset.l);build();prio();});
+  /* urutan: favorit naik ke atas */
+  function prio(){
+    const rail=document.querySelector('.ls .rail');
+    if(rail){
+      const more=rail.querySelector('.lsc.more'),a=[...rail.querySelectorAll('a.lsc:not(.more)')];
+      a.forEach(x=>{const m=ALL[+((x.getAttribute('href').split('m=')[1])||-1)];x._f=!!(m&&NF.isFav(m));x.classList.toggle('is-fav',x._f);
+        const lc=x.querySelector('.lc');if(lc&&!lc.querySelector('.fvi')){const i=document.createElement('i');i.className='fvi';i.innerHTML=SM;lc.appendChild(i);}});
+      a.sort((x,y)=>(y._f-x._f));a.forEach(x=>rail.insertBefore(x,more));
+    }
+    const first=document.querySelector('#s-soccer a.card');
+    if(first){
+      const box=first.parentElement,c=[...box.querySelectorAll(':scope>a.card')];
+      c.forEach(x=>{x._w=NF.cardFav(x);if(x._w)NF.badge(x,x._w);});
+      c.sort((x,y)=>(!!y._w)-(!!x._w));c.forEach(x=>box.appendChild(x));
+    }
+    const lg=document.querySelector('.ligas');
+    if(lg){const t=[...lg.querySelectorAll('a.lg-t')];t.forEach(x=>{x._f=NF.hasL(x.textContent.trim());x.classList.toggle('on',x._f);});t.sort((x,y)=>(y._f-x._f));t.forEach(x=>lg.appendChild(x));}
+  }
+  prio();
+})();
+
+
+</script>
+<script src="assets/m.js"></script>
+<script src="assets/ringkas.js"></script>
+</body>
+</html>
