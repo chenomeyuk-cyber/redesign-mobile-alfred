@@ -15,7 +15,7 @@
   .icon-btn{width:38px;height:38px;border-radius:12px}
   .me{width:38px;height:38px}
   /* banner menggantikan pemutar hero; antrean "Sedang tayang sekarang" tetap tampil */
-  .bnm{display:block;position:relative;margin:0 calc(var(--gut)*-1) 4px}
+  .bnm{display:block;position:relative;margin:14px var(--gut) 6px;border-radius:16px;overflow:hidden}
   .bnm-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .bnm-t::-webkit-scrollbar{display:none}
   .bnm-t a{flex:0 0 100%;scroll-snap-align:center;display:block}
