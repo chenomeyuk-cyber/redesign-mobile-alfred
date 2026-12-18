@@ -32,7 +32,7 @@
     sports: function () { var l = []; try { l = JSON.parse(localStorage.getItem('nobar-fav-sp') || '[]'); } catch (e) { } return l.length ? l : ['soccer', 'esport', 'badminton']; },
     msg: function (t) { if (typeof window.toast === 'function') window.toast(t); },
     hasS: function (k) { return NF.sports().indexOf(k) > -1; },
-    toggleS: function (k) { var l = NF.sports(), on = l.indexOf(k) < 0; if (on && l.length >= 3) { NF.msg('Beranda maksimal 3 olahraga. Hapus salah satu di Atur Beranda dulu.'); return false; } if (!on && l.length <= 1) { NF.msg('Minimal 1 olahraga di Beranda.'); return true; } l = on ? l.concat(k) : l.filter(function (x) { return x !== k; }); localStorage.setItem('nobar-fav-sp', JSON.stringify(l)); return on; },
+    toggleS: function (k) { var l = NF.sports(), on = l.indexOf(k) < 0; if (!on && l.length <= 3) { NF.msg('Minimal 3 olahraga di Beranda.'); return true; } l = on ? l.concat(k) : l.filter(function (x) { return x !== k; }); localStorage.setItem('nobar-fav-sp', JSON.stringify(l)); return on; },
     badge: function (card, why) {
       var p = card.querySelector('.cb p'); if (!p || p.querySelector('.fvs')) return;
       var b = document.createElement('i'); b.className = 'fvs'; b.title = NF.whyText(why);

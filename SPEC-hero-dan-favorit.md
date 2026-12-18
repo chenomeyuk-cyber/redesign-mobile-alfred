@@ -188,3 +188,24 @@ Alur baru, satu tempat tanpa pindah halaman:
 ## Ukuran iklan di HP (17 Des 2026)
 - Strip iklan di HP ditampilkan setinggi 72px dan dipotong di tengah (object-fit cover), sehingga tulisan utama (CASHBACK 5%, KOMISI 0,5%) besar dan jelas. Konsekuensi: nama merek di sisi kiri dan gambar di sisi kanan terpotong.
 - Usul untuk dev dan desain: sediakan aset HP tersendiri (320x100 atau 640x200) dan panel backend memilih aset berdasarkan lebar layar. Itu cara agar merek tetap terlihat penuh.
+
+## Revisi: Atur Beranda hanya untuk olahraga (18 Des 2026, usulan)
+- Atur Beranda sekarang hanya memilih olahraga yang tampil di Beranda (maks 3, min 1). Tab Liga dan section liga di Beranda dihapus; kotak ajakan jadi "Mau olahraga lain di Beranda?" dan tombol bar jadi "Tambah olahraga".
+- Liga dan tim favorit diatur lewat Pilih favorit dan hanya mengurutkan siaran (naik ke atas, "Siaran favoritmu"). Tidak menambah section. Ini menggantikan aturan di bagian "Atur Beranda" di atas yang menyebut liga yang diikuti jadi section dan datanya satu.
+- Alasan: section liga hanya mengelompokkan ulang siaran yang sudah ada di section olahraga, memanjangkan Beranda, dan membuat dua kotak ajakan terasa kembar. Belum diuji ke user; perlu konfirmasi Alfred/AM dan Tim Dev.
+- Chip favorit di Beranda (liga dan tim) punya tanda x untuk berhenti mengikuti langsung dari Beranda. Muncul toast dengan Urungkan; aksi butuh login seperti Ikuti lainnya (18 Des 2026).
+
+## Siaran favoritmu kembali di Beranda (18 Des 2026, usulan)
+- Kalau user sudah punya favorit: judul "Siaran favoritmu" dengan jumlah live, chip favorit (liga dan tim, ada x), lalu satu baris kartu yang hanya berisi pertandingan favorit yang sedang live (tanpa jadwal akan datang). Tautan "Kelola favorit" tampil lagi di kepala blok.
+- Kalau belum ada favorit yang live: satu baris catatan "Belum ada pertandingan favoritmu yang live sekarang" dengan tautan ke Jadwal.
+- Kalau belum punya favorit: tetap satu baris ajakan "Pilih favorit" seperti sebelumnya.
+- Di HP, kartunya hanya live tanpa host dan memakai tampilan seragam yang sama dengan section olahraga; chip digeser satu baris.
+- Tujuan: hasil memilih favorit langsung terlihat di Beranda. Belum diuji ke user.
+
+## Revisi: minimal 3 olahraga di Beranda (18 Des 2026)
+- Aturan olahraga di Beranda berubah dari "maksimal 3, minimal 1" menjadi "minimal 3, tanpa batas atas". Bawaan tetap Sepak bola, E-Sport, Bulutangkis; pilihan kurang dari 3 dilengkapi bawaan. Tombol Hapus dan saklar mati hanya bisa selama sisa olahraga masih 3 atau lebih. Menggantikan angka di bagian Atur Beranda di atas.
+
+## Olahraga pilihan tanpa siaran live (18 Des 2026, usulan)
+- Olahraga yang dipilih user tetap tampil walau tidak ada yang live (supaya aturan minimal 3 tidak bocor dan pilihan user dihormati), tapi hanya satu baris: judul, "0 live", dan kotak "Belum ada siaran live. Lihat jadwal". Kalau ada jadwal berikutnya (desktop), ditulis "Berikutnya: waktu dan nama pertandingan".
+- Urutan: olahraga yang punya live dulu, yang kosong di bawahnya; chip di bar ikut turun. Hanya mengurutkan ulang, tidak menyembunyikan.
+- Di HP, yang tampil hanya live tanpa host, jadi keterangan "Berikutnya" tidak muncul di sana.

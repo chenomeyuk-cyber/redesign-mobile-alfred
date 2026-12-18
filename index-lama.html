@@ -53,7 +53,8 @@
 </header>
 
 <main>
-<!-- ============ BANNER (hanya HP): pengganti pemutar hero ============ -->
+<!-- ============ BANNER (hanya HP): pengganti pemutar hero ============ -->
+
 <section class="bnm" id="bnm" aria-label="Banner" aria-roledescription="carousel"><div class="bnm-t" id="bnm-t"><a href="live.html"><img src="assets/img/banner-01.webp" alt="Nikmati 17 cabang olahraga dalam 1 genggaman" width="1572" height="716" fetchpriority="high"></a><a href="toko-koin.html"><img src="assets/img/banner-02.webp" alt="Kumpulkan coin sambil nonton buat dapetin hadiah" width="1572" height="716" loading="lazy"></a></div><div class="bnm-d" id="bnm-d" aria-hidden="true"><i class="on"></i><i></i></div></section>
 <!-- ============ HERO: PLAYER + ANTREAN LIVE ============ -->
 <section class="hero" id="hero" aria-label="Siaran live">
@@ -248,15 +249,15 @@
 <script src="assets/ui.js"></script>
 <script src="assets/sport-extra.js"></script>
 <script>
-/* Beranda: user memilih sampai 3 olahraga (bebas), minimal 1. Tanpa pilihan, tampil bawaan: Sepak bola, E-Sport, Bulutangkis. */
+/* Beranda: user memilih minimal 3 olahraga (tanpa batas atas). Kurang dari 3 dilengkapi bawaan: Sepak bola, E-Sport, Bulutangkis. */
 (function(){
   const bar=document.getElementById('spin'),btn=document.getElementById('allbtn'),pan=document.getElementById('allsp');
   if(!bar||!btn||!pan)return;
-  const EX=window.SPORT_EXTRA||{},MAX=3,DEFK=['soccer','esport','badminton'],SID={volleyball:'volley'},idOf=k=>'s-'+(SID[k]||k);
+  const EX=window.SPORT_EXTRA||{},MAX=99,DEFK=['soccer','esport','badminton'],SID={volleyball:'volley'},idOf=k=>'s-'+(SID[k]||k);
   const META={soccer:['Sepak bola','assets/sports/soccer.svg'],esport:['E-Sport','assets/sports/esport.svg'],badminton:['Bulutangkis','assets/sports/badminton.svg'],volleyball:['Voli','assets/sports/volleyball.svg']};
   pan.querySelectorAll('.spt').forEach(a=>{META[a.dataset.k]=[[].filter.call(a.childNodes,n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),a.querySelector('img').getAttribute('src')];});
   let l=[];try{l=JSON.parse(localStorage.getItem('nobar-fav-sp')||'[]')}catch(e){}
-  let home=l.filter((k,i)=>META[k]&&l.indexOf(k)===i).slice(0,MAX);if(!home.length)home=DEFK.slice();
+  let home=l.filter((k,i)=>META[k]&&l.indexOf(k)===i).slice(0,MAX);DEFK.forEach(k=>{if(home.length<3&&home.indexOf(k)<0)home.push(k);});
   window.HOME_SPORTS=home.slice();
   ['soccer','esport','badminton','volleyball'].forEach(k=>{if(home.indexOf(k)<0){const s=document.getElementById(idOf(k));if(s)s.remove();const c=bar.querySelector('.chip[data-t="'+idOf(k)+'"]');if(c)c.remove();}});
   const first=document.querySelector('.sport'),anchor=first?first.previousElementSibling:null,cnt=k=>(EX[k]||[]).filter(h=>h.indexOf('is-live')>-1).length;
@@ -267,10 +268,10 @@
     c.innerHTML='<img src="'+ic+'" alt="">'+nm+'<b class="num" data-c="'+k+'"></b>';bar.appendChild(c);
     const sec=document.createElement('section');sec.className='blk sport';sec.id=idOf(k);sec.dataset.sport=k;sec.setAttribute('aria-labelledby',k+'-t');
     sec.innerHTML='<div class="sh"><h2 id="'+k+'-t"><img src="'+ic+'" alt="">'+nm+'</h2><span class="cnt num"><i></i><b data-n></b> live</span><div class="sh-r"><a class="more" href="olahraga.html?s='+k+'">Lihat semua <svg class="ico" style="width:12px;height:12px"><use href="#i-arrow"/></svg></a>'+(cards.length?'<span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span>':'')+'</div></div>'+(cards.length?'<div class="rail">'+cards.join('')+'</div>':'<p class="fve">Belum ada siaran '+nm+' di prototipe ini.</p>');
-    (anchor||document.querySelector('.spbar')).after(sec);
+    (document.querySelector('.spbar').nextElementSibling||document.body).appendChild(sec);
   });
   /* urutkan section dan chip sesuai urutan pilihan */
-  if(anchor){let prev=anchor;home.forEach(k=>{const s=document.getElementById(idOf(k));if(s){prev.after(s);prev=s;}});}
+  {const box=document.querySelector('.spbar').nextElementSibling;if(box){let prev=null;home.forEach(k=>{const s=document.getElementById(idOf(k));if(s){box.insertBefore(s,prev?prev.nextSibling:box.firstChild);prev=s;}});}}
   home.forEach(k=>{const c=bar.querySelector('.chip[data-t="'+idOf(k)+'"]');if(c)bar.appendChild(c);});
   const f=bar.querySelector('.chip');if(f){bar.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));f.classList.add('on');}
   pan.querySelectorAll('.spt').forEach(a=>{if(home.indexOf(a.dataset.k)>-1){a.classList.add('on');a.insertAdjacentHTML('beforeend','<i class="spk" aria-label="Diikuti">&#9733;</i>');}});
@@ -387,7 +388,7 @@ tabs.forEach((t,i)=>{
     const row=(n,l,g,c)=>'<span class="lr'+c+'"><span class="nm" title="'+esc(n)+'">'+(l?'<img src="'+l+'" alt="">':'')+'<span>'+esc(n)+'</span></span><span class="dg">'+g+'</span></span>';
     return '<a class="lsc num" href="jadwal-detail.html?m='+m.id+'" style="--p:'+p+'%"><span class="lh"><span class="lc">'+(m.lgl?'<img src="'+m.lgl+'" alt="">':'')+'<span>'+esc(m.lg)+'</span></span>'+st+'</span>'+row(m.h,m.hl,up?'-':s[0],'')+row(m.a,m.al,up?'-':s[1],' l')+'</a>';
   }
-  function chip(n,l){return '<span class="fvc">'+(l?'<img src="'+l+'" alt="">':'')+esc(n)+'</span>';}
+  function chip(n,l,k){return '<span class="fvc">'+(l?'<img src="'+l+'" alt="">':'')+esc(n)+'<button type="button" class="fvx-rm" data-k="'+k+'" data-n="'+esc(n)+'" aria-label="Berhenti mengikuti '+esc(n)+'">&times;</button></span>';}
   const SUG=['Indonesian Super League','English Premier League','UEFA Champions League','Spanish La Liga','Italian Serie A'];
   function build(){
     const root=document.getElementById('fvh');
@@ -401,13 +402,22 @@ tabs.forEach((t,i)=>{
     const src=document.querySelector('#s-soccer a.card'),box=src?src.parentElement:null;
     const rooms=box?[...box.querySelectorAll(':scope>a.card')].map(x=>({e:x,w:NF.cardFav(x)})).filter(o=>o.w):[];
     rooms.sort((x,y)=>(y.e.classList.contains('is-live')-x.e.classList.contains('is-live')));
-    const chips=NF.leagues().map(n=>chip(n,lgMap[n])).concat(NF.teams().map(n=>{const m=SOC.find(x=>x.h===n||x.a===n);return chip(n,m?(m.h===n?m.hl:m.al):'');})).join('');
+    const chips=NF.leagues().map(n=>chip(n,lgMap[n],'l')).concat(NF.teams().map(n=>{const m=SOC.find(x=>x.h===n||x.a===n);return chip(n,m?(m.h===n?m.hl:m.al):'','t');})).join('');
     root.innerHTML=head+'<div class="fvr">'+chips+'</div>'+(rooms.length?'<div class="'+box.className+' fvrooms"></div>':'<p class="fve">Belum ada room siaran dari liga dan tim yang kamu ikuti. Cek <a href="live.html">Live</a> atau <a href="jadwal.html">Jadwal</a>.</p>');
     if(rooms.length){const g=root.querySelector('.fvrooms');rooms.forEach(o=>{const c=o.e.cloneNode(true);g.appendChild(c);NF.badge(c,o.w);});}
     root.hidden=false;
   }
   build();
-  document.getElementById('fvh').addEventListener('click',e=>{const b=e.target.closest('.fvt[data-l]');if(!b)return;NF.toggleL(b.dataset.l);build();prio();});
+  document.getElementById('fvh').addEventListener('click',e=>{
+    const r=e.target.closest('.fvx-rm');
+    if(r){
+      const k=r.dataset.k,n=r.dataset.n,f=k==='t'?NF.toggleT:NF.toggleL;
+      f(n);build();prio();
+      const t=window.AturBeranda&&AturBeranda.toast;
+      if(t)t(n+' tidak diikuti lagi',()=>{f(n);build();prio();t(n+' diikuti lagi');});
+      return;
+    }
+    const b=e.target.closest('.fvt[data-l]');if(!b)return;NF.toggleL(b.dataset.l);build();prio();});
   /* urutan: favorit naik ke atas */
   function prio(){
     const rail=document.querySelector('.ls .rail');

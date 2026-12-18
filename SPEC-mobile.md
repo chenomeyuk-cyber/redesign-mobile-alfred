@@ -47,3 +47,23 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Di desktop tidak berubah (pemutar hero tetap). Banner yang sama (dan sejajar margin konten) juga dipasang di Beranda (opsi 2).
 - Tujuan tautan banner adalah asumsi prototipe: banner 1 ke live.html, banner 2 ke toko-koin.html. Perlu dikonfirmasi.
 - File: bagian `.bnm` di index.html, assets/m.css, assets/m.js.
+
+## Beranda HP: hanya live tanpa host (18 Des 2026)
+
+- Di HP (maks 720px), blok "Sedang tayang sekarang" dihapus (m.css, `.hero{display:none}`).
+- Section olahraga hanya menampilkan siaran live tanpa host (NOBAR ID). Siaran berhost (live dan akan datang) tidak tampil di Beranda HP; user membukanya lewat profil Host di bagian Host. Hitungan "N live" ikut dihitung ulang (m.js).
+- Desktop tidak berubah.
+- Terbuka: kartu tanpa host non-sepak bola dinilai redundan (judul dan liga tampil dua kali). Usulan dibahas di chat, belum diterapkan.
+- Diterapkan (18 Des 2026): semua kartu live tanpa host di Beranda HP (semua olahraga, termasuk sepak bola) tidak punya baris bawah. Kartu sepak bola menampilkan nama tim di bawah logo dan nama liga di kanan atas; kartu olahraga lain sudah memuat liga dan tim.
+
+## Pratinjau HP di desktop: seret dengan mouse (18 Des 2026)
+- Di pratinjau (lihat-di-desktop.html), mouse bisa menyeret seperti jari: seret atas/bawah menggulir halaman, seret kiri/kanan menggeser kartu, banner, dan chip. Ada inersia; klik biasa tetap berfungsi. Hanya aktif untuk mouse, tidak berpengaruh di HP asli (m.js).
+- Prototipe saja, bukan bagian spec untuk dev.
+- Geser kartu bebas (18 Des 2026): rail kartu, kartu Host, dan Liga populer di HP tidak lagi dipaksa menempel ke kartu terdekat; berhenti di posisi terakhir. Banner Beranda tetap menempel (carousel satu layar).
+
+## Live score kembali di Beranda HP (18 Des 2026)
+- Live score tampil lagi di Beranda HP, di bawah banner dan di atas blok "Pilih favorit". Ini membatalkan pemangkasan Live score di versi ringkas untuk HP (assets/ringkas.js).
+- Kartu sepak bola live tanpa host (18 Des 2026, usulan, menunggu keputusan Alfred): susunan disamakan dengan olahraga lain (LIVE dan menit, label "Sepak bola" di kanan atas, liga kecil, dua tim rata kiri), logo tim kecil di samping nama, watermark bola. Menggantikan susunan logo besar di tengah.
+
+## Posisi Liga populer (18 Des 2026)
+- Liga populer di Beranda tepat di bawah section Sepak bola (sebelumnya di bawah semua section olahraga). Kalau Sepak bola tidak diikuti, di bawah section olahraga pertama.

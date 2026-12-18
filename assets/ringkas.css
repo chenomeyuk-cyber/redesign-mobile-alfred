@@ -1,5 +1,7 @@
 /* Beranda ringkas */
-#fvh .sh{display:none!important}
+#fvh.fv-empty .sh{display:none!important}
+#fvh .fvr{margin-bottom:12px}
+#fvh .fve{padding:14px 16px;font-size:13.5px}
 .fvh{padding-top:20px;padding-bottom:0}
 .fvx{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s)}
 .fvx span{font-size:14px;color:var(--ts);min-width:0}
@@ -13,7 +15,6 @@ section[aria-labelledby="liga-t"] .sh h2{font-size:18px}
 .lg-t{flex:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border:1px solid #3a3a3a;border-radius:99px;background:var(--s);font-size:13px;font-weight:600;line-height:1.2;color:var(--t);text-align:left;white-space:nowrap}
 .lg-t img{width:24px;height:24px}
 @media (max-width:720px){
-  .spbar{position:static}
   .ligas{margin:0 calc(var(--gut)*-1);padding:0 var(--gut)}
   .lg-t{min-height:44px;padding:8px 16px 8px 10px;background:var(--s);font-size:13px}
   .fvx{flex-direction:column;align-items:stretch;gap:10px}
@@ -39,3 +40,19 @@ section[aria-labelledby="liga-t"] .sh h2{font-size:18px}
   .grid3>.host{flex:none;width:260px;scroll-snap-align:start}
   .ftr{margin-top:32px}
 }
+
+/* Siaran favoritmu: chip satu baris geser di HP, bukan menumpuk ke bawah */
+@media (max-width:720px){
+  #fvh .fvr{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(var(--gut)*-1);margin-right:calc(var(--gut)*-1);padding:0 var(--gut);scrollbar-width:none}
+  #fvh .fvr::-webkit-scrollbar{display:none}
+  #fvh .fvc{flex:none}
+}
+
+/* Olahraga pilihan tanpa siaran live: satu baris */
+.sport.is-empty{padding-top:24px}
+.sp-empty{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px dashed #3d3d3d;border-radius:14px;font-size:13.5px;color:var(--m);transition:border-color .15s,color .15s}
+.sp-empty:hover{border-color:#F85050;color:var(--t)}
+.sp-empty .sp-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-empty .sp-t b{font-weight:600;color:var(--ts)}
+.sp-empty .sp-go{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ts)}
+@media (max-width:720px){.sp-empty .sp-t{white-space:normal}}

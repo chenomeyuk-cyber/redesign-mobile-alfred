@@ -1,8 +1,8 @@
-/* ---- Atur Beranda: satu tempat untuk menambah olahraga dan liga ke Beranda (prototipe, localStorage) ----
-   nobar-fav-sp = olahraga diikuti, nobar-fav-lg = liga diikuti (dipakai juga oleh Kelola favorit).
-   Batas: olahraga bebas pilih maksimal 3 (minimal 1, bawaan Sepak bola, E-Sport, Bulutangkis); liga opsional maksimal 4. */
+/* ---- Atur Beranda: satu tempat untuk memilih olahraga yang tampil di Beranda (prototipe, localStorage) ----
+   nobar-fav-sp = olahraga yang tampil. Liga dan tim favorit (nobar-fav-lg) diatur lewat Pilih favorit dan hanya mengurutkan siaran, tidak menambah section.
+   Batas: minimal 3 olahraga di Beranda, tanpa batas atas (bawaan Sepak bola, E-Sport, Bulutangkis). */
 (function () {
-  var KS = 'nobar-fav-sp', KL = 'nobar-fav-lg', MAXS = 3, MINS = 1, MAXL = 4;
+  var KS = 'nobar-fav-sp', KL = 'nobar-fav-lg', MAXS = 99, MINS = 3, MAXL = 4;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function ld(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function sv(k, a) { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) { } }
@@ -34,7 +34,7 @@
   Object.keys(LG).forEach(function (n) { LG[n].cards.sort(function (a, b) { return (b.indexOf('is-live') > -1) - (a.indexOf('is-live') > -1); }); });
 
   /* ---- bagian liga yang diikuti di Beranda ---- */
-  var fl = ld(KL).filter(function (n) { return LG[n]; }).sort(function (a, b) { return LG[b].live - LG[a].live; }).slice(0, MAXL);
+  var fl = []; /* liga favorit tidak lagi jadi section di Beranda */
   var last = $$('.sport').pop(); var prev = last;
   fl.forEach(function (n) {
     var o = LG[n], id = 'l-' + slug(n), ic = o.logo || (SP[o.sp] ? SP[o.sp].ic : 'assets/sports/soccer.svg');
@@ -50,7 +50,7 @@
 
   /* ---- tombol di bar: "Tambah" ---- */
   btn.setAttribute('aria-haspopup', 'dialog'); btn.removeAttribute('aria-controls'); btn.setAttribute('aria-expanded', 'false');
-  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lb">Tambah olahraga / liga</span><span class="lbm">Tambah</span>';
+  btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lb">Tambah olahraga</span><span class="lbm">Tambah</span>';
   if (!localStorage.getItem('nobar-atur-seen')) btn.classList.add('pulse');
   var clone = btn.cloneNode(true); btn.parentNode.replaceChild(clone, btn); btn = clone; /* lepas handler lama (panel olahraga lain) */
 
@@ -58,7 +58,7 @@
   var lastSec = $$('.sport, .lgs').pop();
   if (lastSec) {
     var cta = document.createElement('section'); cta.className = 'blk atur-cta'; cta.setAttribute('aria-label', 'Atur Beranda');
-    cta.innerHTML = '<div class="atur-cta-i"><div class="atur-ic">' + ['basketball', 'tennis', 'motosport', 'cricket'].map(function (k) { return '<i><img src="assets/sports/' + k + '.svg" alt=""></i>'; }).join('') + '</div><div class="atur-tx"><b>Mau olahraga atau liga lain di Beranda?</b><span>Basket, tenis, Formula 1, Liga Champions, dan lainnya. Tinggal pilih, langsung muncul.</span></div><button type="button" class="btn btn-red" data-atur>Atur Beranda</button></div>';
+    cta.innerHTML = '<div class="atur-cta-i"><div class="atur-ic">' + ['basketball', 'tennis', 'motosport', 'cricket'].map(function (k) { return '<i><img src="assets/sports/' + k + '.svg" alt=""></i>'; }).join('') + '</div><div class="atur-tx"><b>Mau olahraga lain di Beranda?</b><span>Basket, tenis, Formula 1, dan lainnya. Tinggal pilih, langsung muncul.</span></div><button type="button" class="btn btn-red" data-atur>Atur Beranda</button></div>';
     lastSec.after(cta);
   }
 
@@ -87,8 +87,8 @@
   var MAG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   function build() {
     root = document.createElement('div'); root.className = 'at'; root.hidden = true;
-    root.innerHTML = '<div class="at-c" role="dialog" aria-modal="true" aria-labelledby="at-t"><div class="at-h"><h2 id="at-t">Atur Beranda</h2><p>Pilih sampai 3 olahraga (bebas, minimal 1) dan sampai 4 liga (opsional) untuk Beranda kamu.</p><button class="at-x" type="button" data-x aria-label="Tutup">&times;</button></div>'
-      + '<label class="at-s">' + MAG + '<input type="search" id="at-q" placeholder="Cari olahraga atau liga" autocomplete="off"></label><div class="at-t" role="tablist"><button type="button" role="tab" data-tab="sp" aria-selected="true">Olahraga <em id="at-c1"></em></button><button type="button" role="tab" data-tab="lg" aria-selected="false">Liga <em id="at-c2"></em></button></div>'
+    root.innerHTML = '<div class="at-c" role="dialog" aria-modal="true" aria-labelledby="at-t"><div class="at-h"><h2 id="at-t">Atur Beranda</h2><p>Pilih minimal 3 olahraga untuk Beranda kamu, tanpa batas atas. Liga dan tim favorit diatur lewat Pilih favorit.</p><button class="at-x" type="button" data-x aria-label="Tutup">&times;</button></div>'
+      + '<label class="at-s">' + MAG + '<input type="search" id="at-q" placeholder="Cari olahraga" autocomplete="off"></label><div class="at-t" role="tablist"><button type="button" role="tab" data-tab="sp" aria-selected="true">Olahraga <em id="at-c1"></em></button></div>'
       + '<div class="at-l" id="at-l"></div><div class="at-f"><span class="at-m" id="at-m"></span><button class="btn btn-red" type="button" id="at-ok">Selesai</button></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', function (e) {
@@ -101,9 +101,9 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.hidden) done(); });
   }
   function msg(t, warn) { var m = $('#at-m', root); m.textContent = t; m.className = 'at-m' + (warn ? ' warn' : ''); }
-  function counts() { $('#at-c1', root).textContent = S.length + '/' + MAXS; $('#at-c2', root).textContent = L.length + '/' + MAXL; }
+  function counts() { $('#at-c1', root).textContent = S.length + ' dipilih'; }
   function summary() { var a = S.filter(function (k) { return S0.indexOf(k) < 0; }).length + L.filter(function (n) { return L0.indexOf(n) < 0; }).length, r = S0.filter(function (k) { return S.indexOf(k) < 0; }).length + L0.filter(function (n) { return L.indexOf(n) < 0; }).length;
-    msg(a || r ? (a ? a + ' ditambah' : '') + (a && r ? ', ' : '') + (r ? r + ' dihapus' : '') + '. Tekan Terapkan untuk menyimpan.' : (tab === 'sp' ? 'Pilih 1 sampai ' + MAXS + ' olahraga untuk Beranda.' : 'Liga opsional, maksimal ' + MAXL + '.')); $('#at-ok', root).textContent = a || r ? 'Terapkan' : 'Selesai'; }
+    msg(a || r ? (a ? a + ' ditambah' : '') + (a && r ? ', ' : '') + (r ? r + ' dihapus' : '') + '. Tekan Terapkan untuk menyimpan.' : (tab === 'sp' ? 'Pilih minimal ' + MINS + ' olahraga untuk Beranda.' : 'Liga opsional, maksimal ' + MAXL + '.')); $('#at-ok', root).textContent = a || r ? 'Terapkan' : 'Selesai'; }
   function render() {
     $$('.at-t button', root).forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab); });
     var h = '', l = $('#at-l', root);
@@ -125,7 +125,7 @@
   }
   function open(t) {
     if (window.NobarAuth && !NobarAuth.on()) { NobarAuth.ask("in"); return; }
-    if (!root) build(); S0 = HOME.slice(); L0 = ld(KL).filter(function (n) { return LG[n]; }); S = S0.slice(); L = L0.slice();
+    if (!root) build(); S0 = HOME.slice(); L0 = []; S = S0.slice(); L = [];
     tab = t || 'sp'; q = ''; $('#at-q', root).value = ''; root.hidden = false; document.body.style.overflow = 'hidden'; render();
     btn.setAttribute('aria-expanded', 'true'); try { localStorage.setItem('nobar-atur-seen', '1'); } catch (e) { } btn.classList.remove('pulse');
   }
@@ -135,7 +135,7 @@
     var changed = addS.length || addL.length || S0.length !== S.length || L0.length !== L.length; if (!changed) return;
     /* simpan: pertahankan olahraga/liga favorit lain yang bukan pilihan Beranda */
     var keepS = [], keepL = ld(KL).filter(function (n) { return !LG[n]; });
-    sv(KS, keepS.concat(S)); sv(KL, keepL.concat(L));
+    sv(KS, keepS.concat(S));
     var go = addS.length ? 's-' + addS[0] : addL.length ? 'l-' + slug(addL[0]) : '', nm = addS.length ? SP[addS[0]].n : addL.length ? addL[0] : '';
     try { sessionStorage.setItem('atur-go', go + '|' + (nm ? nm + ' ditambahkan ke Beranda' : 'Beranda diperbarui')); } catch (e) { }
     location.reload();
@@ -152,7 +152,7 @@
     var nm = isL ? key : (SP[key] ? SP[key].n : key);
     toast(nm + ' dihapus dari Beranda', function () { var b = ld(K); if (b.indexOf(key) < 0) b.push(key); sv(K, b);  try { sessionStorage.setItem('atur-go', id + '|' + nm + ' dikembalikan'); } catch (e) { } location.reload(); });
   });
-  window.AturBeranda = { open: open };
+  window.AturBeranda = { open: open, toast: toast };
   window.addEventListener('load', function () {
     var g; try { g = sessionStorage.getItem('atur-go'); sessionStorage.removeItem('atur-go'); } catch (e) { }
     if (!g) return; var p = g.split('|'), el = p[0] && document.getElementById(p[0]);

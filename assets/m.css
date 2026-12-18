@@ -24,6 +24,8 @@
   .bnm-d i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .25s,background .25s}
   .bnm-d i.on{width:18px;background:#fff}
   .hero-main{display:none}
+  /* antrean "Sedang tayang sekarang" dihapus di HP (siaran live ada di section olahraga) */
+  .hero{display:none}
   /* hero: pemutar penuh selebar layar */
   .hero{padding-top:0}
   .hero-main .player{margin:0 calc(var(--gut)*-1);border-radius:0;aspect-ratio:16/10}
@@ -68,3 +70,28 @@
   .toast{bottom:96px}
 }
 @media (max-width:720px) and (prefers-reduced-motion:reduce){.hdr,.bnav a{transition:none}}
+
+/* kartu sepak bola tanpa host: sama dengan kartu olahraga lain, logo tim kecil di samping nama */
+@media (max-width:720px){
+  .gen.tx .tb .tr{display:flex;align-items:center;gap:9px;min-width:0}
+  .gen.tx .tb .tr img{flex:none;width:26px;height:26px;object-fit:contain}
+  .gen.tx .tb .tr b{padding-right:0!important;min-width:0}
+  .gen.tx .tb .tr:last-child{padding-right:56px}
+  .gen.tx .tb .tr+i{margin:3px 0 3px 35px}
+}
+
+/* geser kartu bebas: berhenti di posisi terakhir, tidak dipaksa menempel ke kartu. Banner tetap menempel karena carousel satu layar. */
+@media (max-width:720px){
+  .rail,.grid3,.e2dl,.q-body,.ligas{scroll-snap-type:none!important}
+}
+
+/* kartu teks (non-sepak bola): blok liga dan tim di tengah gambar, tidak menempel ke bawah */
+@media (max-width:720px){
+  .gen.tx .tb{margin:auto 0;padding-bottom:6px}
+}
+
+/* kotak "Mau olahraga lain di Beranda?": jarak atas dan bawah simetris (sekitar 36 px di kedua sisi) */
+@media (max-width:720px){
+  .blk.atur-cta{margin:0;padding-top:36px}
+  .blk.atur-cta + .blk{padding-top:30px}
+}
