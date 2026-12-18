@@ -184,3 +184,6 @@
   document.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   document.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
+
+/* tes diagnosa menu bawah: ?nb=1 mematikan blur */
+if (/[?&]nb=1/.test(location.search)) document.documentElement.classList.add('nb-solid');
