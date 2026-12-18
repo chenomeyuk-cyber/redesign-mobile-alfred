@@ -78,3 +78,8 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Judul, liga, dan host di bawah pemutar mengikuti kartu yang diklik. Siaran tanpa host memakai latar gelap, siaran berhost memakai gambar host yang diburamkan.
 - Chat dikunci dengan keterangan "Chat dibuka saat siaran dimulai". Kalau hitungan habis: "Siaran akan segera dimulai".
 - Prototipe: jam dihitung dari jam perangkat dalam WIB. Jam tayang di data contoh bisa sudah lewat, jadi bila sudah lewat prototipe memakai hitung mundur contoh (25 menit sampai sekitar 2,7 jam) supaya tampilannya tetap terlihat. Produksi memakai jam tayang asli dari data jadwal; setelah jam tayang, halaman beralih ke pemutar live.
+
+## Update 2026-12-18: menu bawah suka hilang di HP asli
+- Laporan Alfred: di HP beneran, menu bawah (bottom nav) kadang hilang saat scroll, baru muncul setelah scroll sampai bawah.
+- Dugaan (belum bisa direproduksi di desktop): blur kaca + bayangan besar pada elemen fixed dibuang browser HP. Perbaikan: latar solid, tanpa blur, lapisan sendiri (translate3d), z-index tinggi.
+- Perlu dicek ulang di HP asli. Kalau masih hilang, cek apakah header (juga pakai blur) ikut hilang dan minta info browser (Chrome Android atau Safari iPhone).

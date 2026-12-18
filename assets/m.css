@@ -102,3 +102,10 @@
   /* tombol hapus bawaan kolom cari (biru) dibuat abu-abu netral */
   #q::-webkit-search-cancel-button{filter:grayscale(1) brightness(1.4);cursor:pointer}
 }
+
+/* Menu bawah tidak boleh hilang saat scroll di HP asli.
+   Penyebab yang paling mungkin: blur kaca (backdrop-filter) + bayangan besar pada elemen fixed membuat browser HP
+   membuang lapisan menu saat halaman berat atau saat bar alamat naik-turun. Dibuat solid, dan diberi lapisan sendiri. */
+@media (max-width:720px){
+  .bnav{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));z-index:9999;background:#181818;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 18px rgba(0,0,0,.5);transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+}
