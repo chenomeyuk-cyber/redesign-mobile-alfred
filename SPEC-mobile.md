@@ -83,3 +83,8 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Laporan Alfred: di HP beneran, menu bawah (bottom nav) kadang hilang saat scroll, baru muncul setelah scroll sampai bawah.
 - Dugaan (belum bisa direproduksi di desktop): blur kaca + bayangan besar pada elemen fixed dibuang browser HP. Perbaikan: lapisan sendiri (translate3d), bayangan diperkecil, z-index tinggi. Blur kaca tetap dipertahankan atas permintaan Alfred. Kalau masih hilang, opsi cadangan: latar solid tanpa blur.
 - Perlu dicek ulang di HP asli. Kalau masih hilang, cek apakah header (juga pakai blur) ikut hilang dan minta info browser (Chrome Android atau Safari iPhone).
+
+## Update 2026-12-18: menu bawah pakai sticky
+- Temuan dari screenshot HP asli (Chrome Android dengan toolbar bawah): menu tidak muncul saat halaman baru dibuka, baru muncul setelah scroll ke dasar. Penyebabnya diduga elemen fixed dihitung terhadap viewport besar sebelum toolbar menyesuaikan, jadi menu tertutup toolbar browser.
+- Perbaikan: menu bawah jadi `position:sticky; bottom` di akhir halaman (mengikuti area scroll yang kelihatan), bukan fixed. Blur kaca tetap.
+- Perlu dites ulang di HP asli.
