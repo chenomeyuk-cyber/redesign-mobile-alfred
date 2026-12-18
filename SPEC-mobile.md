@@ -81,5 +81,5 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 
 ## Update 2026-12-18: menu bawah suka hilang di HP asli
 - Laporan Alfred: di HP beneran, menu bawah (bottom nav) kadang hilang saat scroll, baru muncul setelah scroll sampai bawah.
-- Dugaan (belum bisa direproduksi di desktop): blur kaca + bayangan besar pada elemen fixed dibuang browser HP. Perbaikan: latar solid, tanpa blur, lapisan sendiri (translate3d), z-index tinggi.
+- Dugaan (belum bisa direproduksi di desktop): blur kaca + bayangan besar pada elemen fixed dibuang browser HP. Perbaikan: lapisan sendiri (translate3d), bayangan diperkecil, z-index tinggi. Blur kaca tetap dipertahankan atas permintaan Alfred. Kalau masih hilang, opsi cadangan: latar solid tanpa blur.
 - Perlu dicek ulang di HP asli. Kalau masih hilang, cek apakah header (juga pakai blur) ikut hilang dan minta info browser (Chrome Android atau Safari iPhone).
