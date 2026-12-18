@@ -67,3 +67,14 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 
 ## Posisi Liga populer (18 Des 2026)
 - Liga populer di Beranda tepat di bawah section Sepak bola (sebelumnya di bawah semua section olahraga). Kalau Sepak bola tidak diikuti, di bawah section olahraga pertama.
+- Kartu tanpa host di halaman lain (18 Des 2026): halaman Siaran, Olahraga, Liga, Nonton, dan Beranda (opsi 2) di HP memakai tampilan kartu tanpa host yang sama dengan Beranda (tanpa baris bawah, sepak bola dengan logo kecil di samping nama). Kartu berhost tidak berubah.
+
+## Zona waktu dan grup Siaran (18 Des 2026)
+- Jam tayang di kartu pertandingan akan datang ditulis dengan zona waktu, misalnya "Hari ini 19:00 WIB". Jam di Live score dan halaman Jadwal belum diberi WIB.
+- Perbaikan halaman Siaran (tab Sedang live): kalau user punya liga favorit tanpa host, kartunya tidak lagi tampil di bawah judul "Live bersama host"; judul "Siaran tanpa host" kini ditaruh tepat di kartu tanpa host pertama.
+
+## Layar hitung mundur untuk siaran akan datang (18 Des 2026, usulan)
+- Klik kartu pertandingan akan datang membuka halaman Nonton dalam mode hitung mundur, seperti premiere YouTube: label "Akan tayang", "Dimulai dalam" dengan jam, menit, detik, jam tayang dalam WIB, dan tombol "Ingatkan saya" (butuh login, bisa dibatalkan jadi "Pengingat aktif").
+- Judul, liga, dan host di bawah pemutar mengikuti kartu yang diklik. Siaran tanpa host memakai latar gelap, siaran berhost memakai gambar host yang diburamkan.
+- Chat dikunci dengan keterangan "Chat dibuka saat siaran dimulai". Kalau hitungan habis: "Siaran akan segera dimulai".
+- Prototipe: jam dihitung dari jam perangkat dalam WIB. Jam tayang di data contoh bisa sudah lewat, jadi bila sudah lewat prototipe memakai hitung mundur contoh (25 menit sampai sekitar 2,7 jam) supaya tampilannya tetap terlihat. Produksi memakai jam tayang asli dari data jadwal; setelah jam tayang, halaman beralih ke pemutar live.

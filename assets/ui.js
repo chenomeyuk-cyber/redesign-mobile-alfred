@@ -304,3 +304,24 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
+/* Kartu pertandingan akan datang: klik membuka halaman Nonton dalam mode hitung mundur (seperti premiere YouTube).
+   Jam dibaca dari badge ("Hari ini 19:00 WIB", "Besok 15:00 WIB") dan dihitung dalam WIB (UTC+7). */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.card'); if (!a || e.target.closest('.bell')) return;
+    var b = a.querySelector('.bd-time'); if (!b) return;
+    var m = /(Hari ini|Besok|Lusa)?\s*(\d{1,2}):(\d{2})/.exec(b.textContent); if (!m) return;
+    var off = m[1] === 'Besok' ? 1 : m[1] === 'Lusa' ? 2 : 0;
+    var w = new Date(Date.now() + 7 * 36e5);
+    var at = Date.UTC(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate() + off, +m[2] - 7, +m[3]);
+    var h3 = a.querySelector('.cb h3'), title = h3 ? h3.textContent.trim() : (a.getAttribute('aria-label') || '').replace(/,\s*siaran NOBAR ID$/, '');
+    var p = a.querySelector('.cb p'), pb = p && p.querySelector('b'), host = pb ? pb.textContent.trim() : 'NOBAR ID';
+    var lg = '', pt = p ? p.textContent.split('\u00b7') : [], em = a.querySelector('.tb em'), gsp = a.querySelector('.gsp');
+    if (pt.length > 1) lg = pt.slice(1).join('\u00b7').trim(); else if (em) lg = em.textContent.trim();
+    var sp = gsp ? gsp.textContent.trim() : '';
+    var av = a.querySelector('.cb .av') || a.querySelector('.avs img'), ph = a.querySelector('.th .ph');
+    var q = new URLSearchParams({ up: 1, at: at, t: title, lg: lg, sp: sp, h: host, tm: b.textContent.trim() });
+    if (av) q.set('av', av.getAttribute('src')); else if (host === 'NOBAR ID') q.set('av', 'assets/img/avatar-04.webp'); if (ph) q.set('img', ph.getAttribute('src'));
+    a.setAttribute('href', 'nonton.html?' + q.toString());
+  }, true);
+})();

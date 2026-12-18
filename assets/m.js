@@ -98,6 +98,8 @@
     document.querySelectorAll('[data-tot]').forEach(function (e) { e.textContent = document.querySelectorAll('.sport .card.is-live').length; });
   }
   prune();
+  /* halaman lain (Siaran, Olahraga, Liga, Nonton): kartu tanpa host memakai tampilan seragam yang sama, tanpa baris bawah. Kartu berhost tidak disentuh. */
+  document.querySelectorAll('a.card').forEach(function (c) { if (c.querySelector('.th.gen')) slim(c); });
   /* Siaran favoritmu: sama, hanya live tanpa host, tampilan kartu seragam */
   function favs() {
     document.querySelectorAll('#fvh .fvrooms > a.card').forEach(function (c) { if (!keep(c)) c.remove(); else slim(c); });

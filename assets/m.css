@@ -95,3 +95,10 @@
   .blk.atur-cta{margin:0;padding-top:36px}
   .blk.atur-cta + .blk{padding-top:30px}
 }
+
+/* hasil pencarian: Liga tampil sebagai daftar satu kolom selebar layar, bukan kartu sempit */
+@media (max-width:720px){
+  #ll{grid-template-columns:1fr!important;grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin:0;padding:0}
+  /* tombol hapus bawaan kolom cari (biru) dibuat abu-abu netral */
+  #q::-webkit-search-cancel-button{filter:grayscale(1) brightness(1.4);cursor:pointer}
+}

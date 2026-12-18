@@ -11,6 +11,24 @@
 <link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/m.css">
 <!-- Player = gambar siaran sebagai pengganti (nanti <video> HLS). Chat, pengikut, suka, penonton = CONTOH/ASUMSI. Semua kartu menuju halaman ini (prototipe). -->
+<style>
+.vp.cdm>img{filter:blur(2px) brightness(.55)}
+.vp.cdm.nophoto{background:radial-gradient(90% 130% at 0% 0%,#3a0b0b 0%,#1d1111 42%,#151515 100%)}
+.pm{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;background:linear-gradient(rgba(10,10,10,.35),rgba(10,10,10,.7))}
+.pm-tag{position:absolute;left:18px;top:16px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:6px;background:rgba(15,15,15,.86);border:1px solid #3a3a3a;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pm-l{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#cfcfcf}
+.pm-t{display:flex;align-items:flex-start;gap:clamp(8px,2.4vw,18px)}
+.pm-t div{display:grid;gap:2px;min-width:clamp(54px,12vw,84px)}
+.pm-t b{font-size:clamp(34px,8vw,64px);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pm-t small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a8a8a8}
+.pm-t i{font-style:normal;font-size:clamp(28px,6.5vw,52px);line-height:1;font-weight:700;color:#7a7a7a}
+.pm-w{font-size:14px;color:#e6e6e6}
+.pm-w b{font-weight:700}
+.pm-r{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:99px;background:#fff;color:#111;font-size:14px;font-weight:700;transition:background .15s}
+.pm-r[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.pm-soon{font-size:clamp(20px,5vw,30px);font-weight:800}
+@media (max-width:720px){.pm-tag{left:12px;top:12px}.pm{gap:8px;padding:12px}.pm-r{height:38px;padding:0 16px;font-size:13px}.pm-l{font-size:11.5px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -113,6 +131,59 @@ const tabs=[...document.querySelectorAll('.ctabs .tab')];
 function show(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on;});}
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus();}});});
 $('msgs').scrollTop=1e5;
+</script>
+<script>
+/* Mode hitung mundur: dibuka dari kartu pertandingan akan datang (?up=1&at=<ms>&t=<judul>...). Prototipe: jam dihitung WIB dari jam perangkat. */
+(function () {
+  var q = new URLSearchParams(location.search); if (!q.get('up')) return;
+  var vp = document.getElementById('vp'); if (!vp) return;
+  var at = +q.get('at') || 0, now = Date.now(), demo = false;
+  /* jam tayang contoh di prototipe bisa sudah lewat; kalau begitu pakai hitung mundur contoh supaya tampilannya tetap terlihat */
+  if (at - now < 60000) { var s = 0, t0 = q.get('t') || ''; for (var i = 0; i < t0.length; i++) s = (s * 31 + t0.charCodeAt(i)) % 9973; at = now + (25 + s % 140) * 60000 + 7000; demo = true; }
+  var title = q.get('t') || 'Pertandingan', lg = q.get('lg') || '', sp = q.get('sp') || '', host = q.get('h') || 'NOBAR ID', tm = q.get('tm') || '', av = q.get('av'), img = q.get('img');
+  var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  document.title = title + ' | Akan tayang | NOBARID';
+  /* judul dan info */
+  var lm = document.querySelector('.nt-i .lead-meta'); if (lm) lm.innerHTML = esc([lg, sp].filter(Boolean).join(' \u00a0\u00b7\u00a0 ') || 'Akan tayang');
+  var h1 = document.querySelector('.nt-i h1'); if (h1) h1.innerHTML = esc(title).replace(/ vs /i, '<em>vs</em>');
+  var hb = document.querySelector('.hostbar'); if (hb) { var hi = hb.querySelector('img'); if (hi && av) hi.src = av; var hn = hb.querySelector('.hb-n b'); if (hn) hn.textContent = host; var hs = hb.querySelector('.hb-n small'); if (hs) hs.textContent = host === 'NOBAR ID' ? 'Siaran resmi tanpa host' : 'Host siaran'; }
+  /* pemutar jadi layar hitung mundur */
+  vp.classList.add('cdm');
+  var im = vp.querySelector(':scope>img'); if (img) im.src = img; else { im.style.visibility = 'hidden'; vp.classList.add('nophoto'); }
+  var old = vp.querySelector('.pl-top'); if (old) old.style.display = 'none';
+  var pl = vp.querySelector('.play'); if (pl) pl.style.display = 'none';
+  var gt = document.getElementById('gate'); if (gt) { gt.hidden = true; gt.remove(); }
+  vp.insertAdjacentHTML('beforeend', '<div class="pm" role="timer" aria-live="off"><span class="pm-tag">Akan tayang</span><div class="pm-l" id="cdl">Dimulai dalam</div><div class="pm-t" id="cdt"></div><div class="pm-w" id="cdw"></div><button type="button" class="pm-r" id="cdr" aria-pressed="false"><svg class="ico" style="width:16px;height:16px"><use href="#i-bell"/></svg><span>Ingatkan saya</span></button></div>');
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var wt = new Date(at + 7 * 36e5), hh = pad(wt.getUTCHours()) + ':' + pad(wt.getUTCMinutes());
+  var days = Math.round((Date.UTC(wt.getUTCFullYear(), wt.getUTCMonth(), wt.getUTCDate()) - Date.UTC(new Date(now + 7 * 36e5).getUTCFullYear(), new Date(now + 7 * 36e5).getUTCMonth(), new Date(now + 7 * 36e5).getUTCDate())) / 864e5);
+  var when = (days === 0 ? 'Hari ini' : days === 1 ? 'Besok' : pad(wt.getUTCDate()) + '/' + pad(wt.getUTCMonth() + 1)) + ' ' + hh + ' WIB';
+  document.getElementById('cdw').innerHTML = '<b>' + esc(demo ? when : (tm || when)) + '</b>' + (host === 'NOBAR ID' ? '' : ' \u00b7 bersama ' + esc(host));
+  var seg = function (v, l) { return '<div><b>' + v + '</b><small>' + l + '</small></div>'; };
+  function tick() {
+    var d = Math.max(0, at - Date.now()), s = Math.floor(d / 1000), el = document.getElementById('cdt');
+    if (!el) return;
+    if (d <= 0) { document.getElementById('cdl').hidden = true; el.innerHTML = '<span class="pm-soon">Siaran akan segera dimulai</span>'; return; }
+    var dd = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    el.innerHTML = (dd ? seg(dd, 'hari') + '<i>:</i>' : '') + seg(pad(h), 'jam') + '<i>:</i>' + seg(pad(m), 'menit') + '<i>:</i>' + seg(pad(x), 'detik');
+  }
+  tick(); setInterval(tick, 1000);
+  /* pengingat (butuh login, seperti aksi Ikuti lainnya) */
+  var KR = 'nobar-remind', rl = []; try { rl = JSON.parse(localStorage.getItem(KR) || '[]'); } catch (e) { }
+  var rb = document.getElementById('cdr');
+  function paint() { var on = rl.indexOf(title) > -1; rb.setAttribute('aria-pressed', on); rb.lastElementChild.textContent = on ? 'Pengingat aktif' : 'Ingatkan saya'; }
+  paint();
+  rb.addEventListener('click', function () {
+    if (window.NobarAuth && !NobarAuth.on()) { NobarAuth.ask('in'); return; }
+    var i = rl.indexOf(title); if (i > -1) rl.splice(i, 1); else rl.push(title);
+    try { localStorage.setItem(KR, JSON.stringify(rl)); } catch (e) { } paint();
+  });
+  /* chat dan aksi suka belum aktif sebelum siaran dimulai */
+  var ci = document.getElementById('ci'), cfb = document.getElementById('cf') && document.getElementById('cf').querySelector('button');
+  if (ci) { ci.disabled = true; ci.placeholder = 'Chat dibuka saat siaran dimulai'; } if (cfb) cfb.disabled = true;
+  var ms = document.getElementById('msgs'); if (ms) ms.innerHTML = '<div class="cph"><span class="cpl">Chat dibuka saat siaran dimulai</span></div>';
+  window.sync = function () { };
+})();
 </script>
 <script src="assets/m.js"></script>
 </body>

@@ -71,6 +71,7 @@
 .grp h2 em.cnt{font-style:normal}
 .mr .rem{pointer-events:auto}
 .empty-st{display:grid;gap:6px;justify-items:center;padding:72px 0;text-align:center;color:var(--m)}
+.empty-st[hidden]{display:none}
 .empty-st b{font-size:18px;color:var(--t)}
 
 /* ---- detail jadwal ---- */
