@@ -88,3 +88,9 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Temuan dari screenshot HP asli (Chrome Android dengan toolbar bawah): menu tidak muncul saat halaman baru dibuka, baru muncul setelah scroll ke dasar. Penyebabnya diduga elemen fixed dihitung terhadap viewport besar sebelum toolbar menyesuaikan, jadi menu tertutup toolbar browser.
 - Perbaikan: menu bawah jadi `position:sticky; bottom` di akhir halaman (mengikuti area scroll yang kelihatan), bukan fixed. Blur kaca tetap.
 - Perlu dites ulang di HP asli.
+
+
+## Update 2026-12-19: banner promo Beranda (hanya mobile)
+- Banner Beranda diganti 3 kreatif baru, urutan: Boxing Day (ke Jadwal), Nikmati 17 cabang olahraga (ke Siaran), Kumpulkan coin (ke Toko koin). Geser otomatis tiap 5 detik, titik penunjuk. Ukuran 1572x716.
+- Desktop tidak memakai banner promo karena sudah ada hero preview livestream.
+- Urutan dan tautan tiap banner adalah usulan, perlu konfirmasi.
