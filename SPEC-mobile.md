@@ -94,3 +94,10 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Banner Beranda diganti 3 kreatif baru, urutan: Boxing Day (ke Jadwal), Nikmati 17 cabang olahraga (ke Siaran), Kumpulkan coin (ke Toko koin). Geser otomatis tiap 5 detik, titik penunjuk. Ukuran 1572x716.
 - Desktop tidak memakai banner promo karena sudah ada hero preview livestream.
 - Urutan dan tautan tiap banner adalah usulan, perlu konfirmasi.
+
+
+## Update 2026-12-19: iklan pra-tayang dan animasi pertandingan (halaman nonton)
+- Setiap membuka nonton.html: iklan GIF 5 detik (bisa diklik, tujuan masih placeholder), lalu animasi sepak bola sederhana (assets/sim.js) sebagai pengganti stream.
+- Tamu: gerbang login muncul di detik ke-30 (5 detik iklan + 25 detik animasi). Sudah login: animasi loop tanpa gerbang.
+- Preview Beranda tidak melewati iklan; tetap gerbang login 30 detik. Mode hitung mundur (?up=1) tanpa iklan.
+- Catatan untuk dev: favorit, pengingat, dan status login di prototipe memakai localStorage (per browser); versi asli harus di server per akun.
