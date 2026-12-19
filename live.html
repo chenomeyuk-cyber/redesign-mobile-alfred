@@ -82,6 +82,7 @@ const tabs=[...document.querySelectorAll('.tabs .tab')];
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>{st=t.dataset.st;tabs.forEach(x=>{x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1;});apply();});
   t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.click();n.focus();}});});
 const q=new URLSearchParams(location.search);if(q.get('t')){const t=tabs.find(x=>x.dataset.st===q.get('t'));if(t)t.click();}
+if(q.get('s')){const b=bar.querySelector('.chip[data-s="'+q.get('s')+'"]');if(b)b.click();}
 apply();
 </script>
 <script src="assets/m.js"></script>

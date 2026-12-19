@@ -101,3 +101,8 @@ Dibuat 17 Des 2026 dari prototipe `redesign-homepage(alfred)`. Isi dan alur sama
 - Tamu: gerbang login muncul di detik ke-30 (5 detik iklan + 25 detik animasi). Sudah login: animasi loop tanpa gerbang.
 - Preview Beranda tidak melewati iklan; tetap gerbang login 30 detik. Mode hitung mundur (?up=1) tanpa iklan.
 - Catatan untuk dev: favorit, pengingat, dan status login di prototipe memakai localStorage (per browser); versi asli harus di server per akun.
+
+
+## Update 2026-12-19: tautan "Lihat semua" semua ke Siaran Pertandingan
+- Semua tautan "Lihat semua" di section olahraga Beranda dan daftar olahraga tambahan sekarang membuka live.html?s=<olahraga>, dengan chip filter olahraga yang sesuai sudah aktif.
+- Sebelumnya olahraga tambahan (Basket, Kriket, MMA/UFC, dst) membuka olahraga.html. Halaman itu tidak lagi ditautkan dari mana pun (file dibiarkan, belum dihapus).
