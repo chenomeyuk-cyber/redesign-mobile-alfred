@@ -44,7 +44,7 @@
 <main class="wrap pg">
   <div class="pg-h"><div><h1>Favorit</h1><p class="sum" id="fsum"></p></div></div>
   <div class="fvx"><div><b>Ikuti liga</b><span>Semua pertandingan liga itu masuk favorit.</span></div><div><b>Ikuti tim</b><span>Hanya pertandingan tim itu yang masuk favorit.</span></div><div><b>Tampil lebih dulu</b><span>Room siaran favoritmu naik ke atas di Beranda, Siaran Pertandingan, dan Jadwal. Olahraga yang diikuti dapat bagian sendiri di Beranda.</span></div></div>
-  <div class="tabs" role="tablist" aria-label="Jenis favorit"><button class="tab" role="tab" aria-selected="true" data-k="lg" type="button">Liga <span class="cnt num" id="ncl"></span></button><button class="tab" role="tab" aria-selected="false" data-k="tm" type="button">Tim <span class="cnt num" id="nct"></span></button><button class="tab" role="tab" aria-selected="false" data-k="sp" type="button">Olahraga <span class="cnt num" id="ncs"></span></button></div>
+  <div class="tabs ftabs" role="tablist" aria-label="Jenis favorit"><button class="tab" role="tab" aria-selected="true" data-k="lg" type="button">Liga <span class="cnt num" id="ncl"></span></button><button class="tab" role="tab" aria-selected="false" data-k="tm" type="button">Tim <span class="cnt num" id="nct"></span></button><button class="tab" role="tab" aria-selected="false" data-k="sp" type="button">Olahraga <span class="cnt num" id="ncs"></span></button></div>
   <div class="spin" id="fsp" role="group" aria-label="Filter olahraga" hidden></div>
   <label class="fsr"><span class="vh">Cari</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Cari liga" autocomplete="off"></label>
   <div id="fl" class="flist"></div>
@@ -109,7 +109,7 @@ function render(){
   }
   $('fl').innerHTML=html+(names.length?'':'<div class="empty-st"><b>Tidak ketemu</b><span>Coba kata kunci lain.</span></div>');
   const nl=NF.leagues().length,nt=NF.teams().length,ns=NF.sports().length;
-  $('ncl').textContent=nl||'';$('nct').textContent=nt||'';$('ncs').textContent=ns||'';
+  $('ncl').textContent=nl;$('nct').textContent=nt;$('ncs').textContent=ns;
   $('fq').placeholder=kind==='lg'?'Cari liga':kind==='tm'?'Cari tim atau pemain':'Cari olahraga';
   $('fsum').innerHTML=(nl||nt||ns)?'Mengikuti <b class="num">'+ns+'</b> olahraga, <b class="num">'+nl+'</b> liga, dan <b class="num">'+nt+'</b> tim':'Belum ada favorit. Pilih olahraga, liga, atau tim di bawah.';
 }
